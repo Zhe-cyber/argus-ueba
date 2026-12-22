@@ -8,7 +8,7 @@ const LIMITS = [
   'A workload mapping is declared, not identity proof. Mappings require recorded approval, and an approved owner does not prove who performed an action.',
   'Only observed activity is shown; completeness is unknown. Event totals do not establish complete coverage.',
   'Rule severity is the severity recorded by the detection rule. Triage labels are display context only; recorded severity and detection are unchanged.',
-  'A baseline finding describes an account-day compared with the account’s own history. Findings raised by older rules are not bound to the exact triggering events.',
+  'A risk score finding describes an account-day compared with the account’s own history. Findings raised by older rules are not bound to the exact triggering events.',
   'The older autoencoder diagnostic stays hidden until its evaluation is finished; where shown it is experimental. The ML anomaly score below is a separate comparator.',
   'A case keeps the finding as it was when linked. Account activity added to a case is related context, not proof of attribution.'
 ]

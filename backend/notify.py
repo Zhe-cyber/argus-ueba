@@ -58,7 +58,7 @@ def high_findings(db_paths):
 
 def message(finding):
     score = f" (score {finding['score']})" if finding.get('score') is not None else ''
-    return mask(f"Argus: baseline risk High{score} for account {finding['account']} on {finding['day']} (MYT). "
+    return mask(f"Argus: High risk score{score} for account {finding['account']} on {finding['day']} (MYT). "
                 "Review it in the workspace work queue.")
 
 
@@ -138,7 +138,7 @@ def email_sender(credential_file, host, port, sender, recipient, smtp=None):
         from email.message import EmailMessage
         cred = _credential(credential_file)
         msg = EmailMessage()
-        msg['Subject'], msg['From'], msg['To'] = 'Argus: High baseline risk', sender, recipient
+        msg['Subject'], msg['From'], msg['To'] = 'Argus: High risk score', sender, recipient
         msg.set_content(text)
         with (smtp or smtplib.SMTP)(host, port, timeout=20) as server:
             server.starttls()

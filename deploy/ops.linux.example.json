@@ -6,11 +6,12 @@
   "status_dir": "/var/lib/argus/ops",
   "collect_start_local": "2026-11-17",
   "protected_paths": [],
-  "intervals_minutes": {"aws": 5, "github": 30, "cloudflare": 30},
+  "intervals_minutes": {"aws": 5, "github": 10, "cloudflare": 10, "entra": 10},
   "providers": {
     "aws": {"enabled": true, "account_id": "<ACCOUNT_ID>", "queue_url": "<QUEUE_URL>", "profile": null, "batches": 5},
     "github": {"enabled": true, "repos": ["<OWNER>/<REPO>"], "gh_path": ""},
-    "cloudflare": {"enabled": true, "account_id": "<CLOUDFLARE_ACCOUNT_ID>", "app_ids": ["<LAB_ACCESS_APP_ID>"]}
+    "cloudflare": {"enabled": true, "account_id": "<CLOUDFLARE_ACCOUNT_ID>", "app_ids": ["<LAB_ACCESS_APP_ID>"]},
+    "entra": {"enabled": false, "tenant_id": "<ENTRA_TENANT_ID>", "client_id": "<ENTRA_APP_CLIENT_ID>"}
   },
   "personas": {
     "enabled": true,

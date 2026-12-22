@@ -7,7 +7,7 @@ import { maskText } from '@/lib/presentationPrivacy.mjs'
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8015'
 // Masking is always on (display only): emails, 12-digit account numbers and IPs never render. Also product wording for the
 // one API title that reads like a developer note (the API string itself is unchanged).
-const WORDS = [[/First-seen action outside the UTC rule window/g, 'New action outside business hours'], [/outside the UTC rule window/g, 'outside business hours'], [/Account unavailable/g, 'Unknown account'], [/Diagnostic artifact unavailable./g, 'Diagnostic not ready yet.']]
+const WORDS = [[/\bBaseline risk\b/g, 'Risk score'], [/First-seen action outside the UTC rule window/g, 'New action outside business hours'], [/outside the UTC rule window/g, 'outside business hours'], [/Account unavailable/g, 'Unknown account'], [/Diagnostic artifact unavailable./g, 'Diagnostic not ready yet.']]
 export function display(value) {
   if (typeof value !== 'string') return value
   return WORDS.reduce((text, [from, to]) => text.replace(from, to), maskText(value))

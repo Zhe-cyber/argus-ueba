@@ -24,15 +24,16 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from scripts import collect_live  # noqa: E402  read-only reuse of the pilot fetchers
+from scripts import collect_entra, collect_live  # noqa: E402  read-only reuse of the pilot fetchers
 from scripts.local_pilot import atomic_json  # noqa: E402
-from scripts.linux_compat import lock  # noqa: E402  msvcrt on Windows, fcntl elsewhere
+from scripts.linux_compat import SECRET_DIR, lock, read_secret  # noqa: E402  msvcrt on Windows, fcntl elsewhere
 
 MY = timezone(timedelta(hours=8))
 STATUS_NAME = 'ops-status.json'
 PERSONA_FIRST_DAY = '2026-11-16'
 PAGE = 100  # GitHub and Cloudflare fetchers read one bounded page (last 24 h, at most 100 records)
-PROVIDERS = ('aws', 'github', 'cloudflare')
+PROVIDERS = ('aws', 'github', 'cloudflare')  # always reported; Entra ID is added only when enabled
+ENTRA_SECRET = 'entra-client-secret'
 TICKS_DIR = 'ticks'
 
 
@@ -81,7 +82,22 @@ def load_config(path):
     if gh.get('enabled') and (not gh.get('repos')
                               or not all(re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', r) for r in gh['repos'])):
         raise ValueError('GitHub provider needs owner/repository names')
+    if cfg['providers'].get('entra', {}).get('enabled'):
+        entra_config(cfg)  # validates tenant, client and paths
     return cfg
+
+
+def provider_names(cfg):
+    return PROVIDERS + (('entra',) if cfg['providers'].get('entra', {}).get('enabled') else ())
+
+
+def entra_config(cfg):
+    """collect_entra settings from the ops config; the secret is a 0600 file, read only when a run starts."""
+    p = cfg['providers']['entra']
+    return collect_entra.validate_config({
+        'tenant_id': p.get('tenant_id'), 'client_id': p.get('client_id'),
+        'client_secret_file': str(SECRET_DIR / ENTRA_SECRET),
+        'state_file': str(cfg['status_dir'] / 'entra-watermark.json')})
 
 
 def read_status(status_dir):
@@ -131,7 +147,13 @@ def run_cloudflare(cfg, backend):
     return total
 
 
-RUNNERS = {'aws': run_aws, 'github': run_github, 'cloudflare': run_cloudflare}
+def run_entra(cfg, backend):
+    read_secret(ENTRA_SECRET)  # refuses a file that is not 0600 and owned by the service user
+    counts = collect_entra.collect_entra(entra_config(cfg), backend, now_utc())
+    return {**_summary(counts), 'possibly_truncated': not counts['drained']}
+
+
+RUNNERS = {'aws': run_aws, 'github': run_github, 'cloudflare': run_cloudflare, 'entra': run_entra}
 
 
 def append_tick(status_dir, now, line):
@@ -154,7 +176,7 @@ def tick(cfg, now=None, runners=None, backend_factory=collect_live.LocalBackend)
     doc = {'schema': 'argus_ops_status_v1', 'at_utc': now.isoformat(), 'date_local': day, 'providers': {}}
     if day < cfg['collect_start_local']:
         doc['status'] = 'not_started_pilot_owns_collection'
-        for name in PROVIDERS:
+        for name in provider_names(cfg):
             doc['providers'][name] = {**previous.get(name, {}), 'state': 'not_started'}
         atomic_json(status_dir / STATUS_NAME, doc)
         return doc
@@ -164,7 +186,7 @@ def tick(cfg, now=None, runners=None, backend_factory=collect_live.LocalBackend)
         backend.preflight()
     except Exception as error:  # Nothing is consumed from any provider without a ready backend.
         backend_error = type(error).__name__
-    for name in PROVIDERS:
+    for name in provider_names(cfg):
         spec = cfg['providers'].get(name, {})
         last = previous.get(name, {})
         entry = dict(last)
@@ -173,7 +195,8 @@ def tick(cfg, now=None, runners=None, backend_factory=collect_live.LocalBackend)
             continue
         interval = timedelta(minutes=cfg.get('intervals_minutes', {}).get(name, 5))
         last_run = last.get('last_run_utc')
-        if last_run and now - datetime.fromisoformat(last_run) < interval - timedelta(seconds=30):
+        # A run that never reached the providers (ingest API still starting) is retried on the next pass.
+        if last_run and last.get('error_kind') != 'backend_unavailable' and now - datetime.fromisoformat(last_run) < interval - timedelta(seconds=30):
             entry['state'] = 'not_due'
             doc['providers'][name] = entry
             continue
@@ -299,7 +322,7 @@ def main(argv=None):
                  cfg.get('supervisor', {}).get('collect_interval_seconds', 300))
         if args.mode == 'check':
             result = {'status': 'config_ok', 'collect_start_local': cfg['collect_start_local'],
-                      'providers': {n: bool(cfg['providers'].get(n, {}).get('enabled')) for n in PROVIDERS},
+                      'providers': {n: bool(cfg['providers'].get(n, {}).get('enabled')) for n in provider_names(cfg)},
                       'machine_lab_app_collected': machine_app_collected(cfg)}
         elif args.mode == 'init':
             if not args.source:

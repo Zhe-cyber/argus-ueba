@@ -31,7 +31,7 @@ function Components({ value }) {
 function Readiness({ value }) {
   if (!value) return null
   const n = value.missing_scores
-  return <section className="bg-white rounded-xl border p-5 space-y-1 text-sm" data-testid="readiness"><h2 className="text-lg font-semibold">Scoring readiness <span className={'ml-2 text-xs rounded px-2 py-1 ' + (value.ok ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-800')}>{value.ok ? 'Ready' : 'Needs attention'}</span></h2><p>Baseline scoring: {value.method.scoring_ready ? 'enabled (method binding matches)' : 'stopped: ' + value.method.reason}</p><p>ML comparator: {value.comparator.ok ? 'pinned model loaded' : 'not evaluated (pinned model not loaded)'}</p><p>Account-days without a score: <span className="font-semibold">{n.total}</span>{n.total > 0 && ` (baseline ${n.baseline}, ML ${n.ml})`}</p></section>
+  return <section className="bg-white rounded-xl border p-5 space-y-1 text-sm" data-testid="readiness"><h2 className="text-lg font-semibold">Scoring readiness <span className={'ml-2 text-xs rounded px-2 py-1 ' + (value.ok ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-800')}>{value.ok ? 'Ready' : 'Needs attention'}</span></h2><p>Risk scoring: {value.method.scoring_ready ? 'enabled (method binding matches)' : 'stopped: ' + value.method.reason}</p><p>ML comparator: {value.comparator.ok ? 'pinned model loaded' : 'not evaluated (pinned model not loaded)'}</p><p>Account-days without a score: <span className="font-semibold">{n.total}</span>{n.total > 0 && ` (risk score ${n.baseline}, ML ${n.ml})`}</p></section>
 }
 export default function Connections() {
   const router = useRouter()

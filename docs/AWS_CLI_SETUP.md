@@ -61,10 +61,17 @@ us-east-1. Never copy credentials into .env, command-line arguments, screenshots
 chat, notebooks or git. Do not delete or replace the existing user's older key
 without establishing who uses it. IAM key propagation can take time after creation.
 
+## Multi-region coverage (W9, December 2026)
+
+`infra/aws-live.json` now makes the trail multi-region and keeps queued events 14 days instead of 3.
+`infra/aws-forward-region.json`, deployed once per extra region, forwards that region's **write** events and
+console sign-ins to the us-east-1 default bus; the existing rule puts them in the same queue. Read-only calls
+in the extra region are not forwarded, and the SSM agent heartbeat (`UpdateInstanceInformation`) is excluded.
+Regions without a forward stack reach the trail's S3 archive but not Argus.
+
 ## Coverage and wiring still required
 
-Regional events outside us-east-1 are not covered by this initial single-region
-trail/rule configuration. S3 GetObject/PutObject data events are not enabled.
+Regional events are collected only from us-east-1 and regions that have the forward stack above. S3 GetObject/PutObject data events are not enabled.
 This setup must not be described as complete multi-region or object-download coverage.
 
 Do not drain the queue into the current endpoint until server-side idempotency and

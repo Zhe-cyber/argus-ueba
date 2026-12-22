@@ -1,0 +1,41 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Argus: forward one extra Region's CloudTrail write events and console sign-ins to the us-east-1 default bus, where the existing Argus rule queues them. Needs the multi-Region trail in aws-live.json.",
+  "Resources": {
+    "ForwardRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {"Version": "2012-10-17", "Statement": [{
+          "Effect": "Allow", "Principal": {"Service": "events.amazonaws.com"}, "Action": "sts:AssumeRole",
+          "Condition": {
+            "StringEquals": {"aws:SourceAccount": {"Ref": "AWS::AccountId"}},
+            "ArnEquals": {"aws:SourceArn": {"Fn::Sub": "arn:${AWS::Partition}:events:${AWS::Region}:${AWS::AccountId}:rule/${AWS::StackName}-management"}}
+          }}]},
+        "Policies": [{"PolicyName": "put-events-home-bus", "PolicyDocument": {"Version": "2012-10-17", "Statement": [{
+          "Effect": "Allow", "Action": "events:PutEvents",
+          "Resource": {"Fn::Sub": "arn:${AWS::Partition}:events:us-east-1:${AWS::AccountId}:event-bus/default"}}]}}],
+        "Tags": [{"Key": "Project", "Value": "Argus"}]
+      }
+    },
+    "ForwardRule": {
+      "Type": "AWS::Events::Rule",
+      "Properties": {
+        "Name": {"Fn::Sub": "${AWS::StackName}-management"},
+        "Description": "Write management events and sign-ins only (state ENABLED excludes read-only); SSM agent heartbeat excluded",
+        "State": "ENABLED",
+        "EventPattern": {
+          "account": [{"Ref": "AWS::AccountId"}],
+          "detail-type": ["AWS API Call via CloudTrail", "AWS Console Sign In via CloudTrail"],
+          "detail": {
+            "eventSource": [{"anything-but": ["kms.amazonaws.com", "rdsdata.amazonaws.com"]}],
+            "eventName": [{"anything-but": ["UpdateInstanceInformation"]}]
+          }
+        },
+        "Targets": [{"Id": "ArgusHomeBus",
+          "Arn": {"Fn::Sub": "arn:${AWS::Partition}:events:us-east-1:${AWS::AccountId}:event-bus/default"},
+          "RoleArn": {"Fn::GetAtt": ["ForwardRole", "Arn"]}}]
+      }
+    }
+  },
+  "Outputs": {"RuleName": {"Value": {"Ref": "ForwardRule"}}}
+}
