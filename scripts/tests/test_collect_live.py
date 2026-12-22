@@ -127,10 +127,11 @@ def test_root_collector_is_refused_before_queue_access(monkeypatch):
 
 
 def test_cloudflare_invalid_matching_record_is_retained_not_silently_skipped(monkeypatch):
-    from scripts import setup_cloudflare
+    from scripts import linux_compat, setup_cloudflare
     records = [{'app_uid': 'expected-app', 'user_email': 'test@example.com', 'allowed': 'true'},
                {'app_uid': 'different-app'}]
-    monkeypatch.setattr(setup_cloudflare, 'load_token', lambda *_: 'dummy')
+    monkeypatch.setattr(setup_cloudflare, 'load_token', lambda *_: 'dummy')  # Windows path
+    monkeypatch.setattr(linux_compat, 'read_secret', lambda *_: 'dummy')  # Linux path (CI, server)
     monkeypatch.setattr(setup_cloudflare, 'Cloudflare', lambda *args: SimpleNamespace(call=lambda *args: records))
     counts = collect_cloudflare(SimpleNamespace(account_id='test-account', app_id='expected-app'), Backend(False))
     assert counts['received'] == 2
