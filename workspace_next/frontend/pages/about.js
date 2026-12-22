@@ -23,7 +23,7 @@ function SensitivePatterns() {
     <p>A resource counts as sensitive when its name contains a built-in pattern, or when it matches a pattern in this deployment’s list for that provider (<code>*</code> matches anything).{m.sensitive.deployment_file_loaded ? '' : ' The deployment list could not be read, so only the built-in patterns are active.'}</p>
     {deployed.length > 0 && <ul className="list-disc pl-5">{deployed.map(([provider, globs]) => <li key={provider}><b>{provider}</b>: {globs.map(g => <code key={g} className="mr-2">{g}</code>)}</li>)}</ul>}
     <p className="text-xs text-slate-500">Built-in: {m.sensitive.built_in.map(p => <code key={p} className="mr-2">{p}</code>)}</p>
-    <p className="text-xs text-slate-500">Method {m.version}{m.method_sha256 ? ` · binding ${m.method_sha256.slice(0, 12)}` : ''}</p>
+    <p className="text-xs text-slate-500">Method {m.version?.replace('baseline-', '')}{m.method_sha256 ? ` · binding ${m.method_sha256.slice(0, 12)}` : ''}</p>
   </>
 }
 
