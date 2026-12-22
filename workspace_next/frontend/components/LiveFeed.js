@@ -5,7 +5,7 @@ const SOURCES = [['aws_cloudtrail', 'AWS'], ['github_events', 'GitHub'], ['cloud
 // Freshness dot: green under 15 min, amber under 2 h, grey otherwise.
 function dot(receivedUtc, now) {
   const age = (now - Date.parse(receivedUtc)) / 1000
-  return !Number.isFinite(age) ? ['bg-slate-300', 'no data'] : age < 900 ? ['bg-emerald-500', 'fresh'] : age < 7200 ? ['bg-amber-400', 'delayed'] : ['bg-slate-300', 'quiet']
+  return !Number.isFinite(age) ? ['bg-slate-300', 'no data'] : age < 900 ? ['bg-emerald-500', 'fresh'] : age < 7200 ? ['bg-amber-400', 'recent'] : ['bg-slate-300', 'quiet']
 }
 const ago = seconds => seconds < 60 ? seconds + 's' : seconds < 3600 ? Math.floor(seconds / 60) + 'm' : Math.floor(seconds / 3600) + 'h'
 

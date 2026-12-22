@@ -40,6 +40,10 @@ def load_config(path):
         raw = json.loads(Path(path).read_text(encoding='utf-8'))
     except (OSError, ValueError):
         raise CollectionError('Config file missing or not valid JSON.') from None
+    return validate_config(raw)
+
+
+def validate_config(raw):
     if not isinstance(raw, dict):
         raise CollectionError('Config must be a JSON object.')
     config = {**DEFAULTS, **{k: v for k, v in raw.items() if not k.startswith('_')}}

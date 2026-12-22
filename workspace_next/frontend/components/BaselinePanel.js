@@ -84,10 +84,10 @@ export default function BaselinePanel({ account, day = '', compact = false }) {
     return () => { active = false }
   }, [account, day])
   const today = day ? days?.find(d => d.day === day) : days?.[0]
-  return <section className="border rounded-lg p-4 space-y-3" aria-label="Baseline risk score">
-    <p className="text-xs text-slate-500">Risk score · compared with this account's last 28 days<Info>Baseline risk score v1 — compared with this account's own last 28 days. Heuristic; not a validated accuracy claim.</Info></p>
+  return <section className="border rounded-lg p-4 space-y-3" aria-label="Risk score">
+    <p className="text-xs text-slate-500">Risk score · compared with this account's last 28 days<Info>Rule-based risk score — compares each day with this account's own last 28 days. Heuristic; not a validated accuracy claim.</Info></p>
     <ErrorNotice error={error} />
-    {!days ? !error && <p className="text-sm">Loading baseline…</p> : !today ? <p className="text-sm">{day ? `No scored activity for this account on ${day}.` : 'No activity recorded for this account.'}</p> : <>
+    {!days ? !error && <p className="text-sm">Loading risk score…</p> : !today ? <p className="text-sm">{day ? `No scored activity for this account on ${day}.` : 'No activity recorded for this account.'}</p> : <>
       <div className="flex items-baseline gap-3"><span className={'text-5xl font-semibold ' + TIER_TEXT[today.tier]}>{today.score ?? '–'}</span><span className={'rounded px-2 py-0.5 text-sm ' + TIER_STYLE[today.tier]}>{today.tier}</span><span className="text-xs text-slate-500">{today.day}{today.partial ? ' (day in progress)' : ''} · {today.events_today} events · {today.history_days} prior active days</span></div>
       <ScoreBreakdown signals={today.signals} score={today.score} />
       {today.facts.length ? <div className="text-sm space-y-2">{[['new', 'New in the last 28 days'], ['pattern', "Today's pattern"], ['rest', null]].map(([g, title]) => { const items = today.facts.map(f => shortFact(f)).filter(x => g === 'rest' ? x.group !== 'new' && x.group !== 'pattern' : x.group === g); return items.length > 0 && <div key={g}>{title && <p className="text-xs font-medium text-slate-500">{title}</p>}<ul className="list-disc pl-5 space-y-1">{items.map((x, i) => <li key={i}>{display(x.text)}</li>)}</ul></div> })}</div> : <ul className="text-sm list-disc pl-5 space-y-1"><li>Nothing unusual against this account's own history.</li></ul>}

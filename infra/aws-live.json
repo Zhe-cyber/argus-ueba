@@ -38,7 +38,7 @@
       "Properties": {
         "TrailName": {"Fn::Sub": "${AWS::StackName}-trail"},
         "S3BucketName": {"Ref": "AuditBucket"}, "IsLogging": true,
-        "IsMultiRegionTrail": false, "IncludeGlobalServiceEvents": true, "EnableLogFileValidation": true,
+        "IsMultiRegionTrail": true, "IncludeGlobalServiceEvents": true, "EnableLogFileValidation": true,
         "EventSelectors": [
           {"IncludeManagementEvents": true, "ReadWriteType": "All", "ExcludeManagementEventSources": ["kms.amazonaws.com", "rdsdata.amazonaws.com"]},
           {"Fn::If": ["SimulationDataEnabled", {
@@ -64,7 +64,7 @@
     "EventQueue": {
       "Type": "AWS::SQS::Queue",
       "Properties": {
-        "QueueName": {"Fn::Sub": "${AWS::StackName}-events"}, "MessageRetentionPeriod": 259200,
+        "QueueName": {"Fn::Sub": "${AWS::StackName}-events"}, "MessageRetentionPeriod": 1209600,
         "VisibilityTimeout": 120, "ReceiveMessageWaitTimeSeconds": 20, "SqsManagedSseEnabled": true,
         "RedrivePolicy": {"deadLetterTargetArn": {"Fn::GetAtt": ["DeadLetterQueue", "Arn"]}, "maxReceiveCount": 5},
         "Tags": [{"Key": "Project", "Value": "Argus"}]

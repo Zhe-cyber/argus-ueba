@@ -346,3 +346,48 @@ def test_no_tick_history_before_collection_starts(tmp_path):
     cfg = make_config(tmp_path, collect_start_local='2026-11-18')
     ops_collect.tick(cfg, NOW, {}, ReadyBackend)
     assert not (tmp_path / 'ops' / 'ticks').exists()
+
+
+def test_startup_failure_is_retried_on_the_next_pass_not_after_the_full_interval(tmp_path):
+    cfg = make_config(tmp_path)
+
+    class Starting(ReadyBackend):
+        def preflight(self):
+            raise RuntimeError('not up yet')
+
+    runners = {n: (lambda cfg, backend: counts()) for n in ops_collect.PROVIDERS}
+    ops_collect.tick(cfg, NOW, runners, Starting)
+    doc = ops_collect.tick(cfg, NOW + timedelta(minutes=5), runners, ReadyBackend)
+    assert all(p['state'] == 'ran' and p['ok'] for p in doc['providers'].values())
+    doc = ops_collect.tick(cfg, NOW + timedelta(minutes=10), runners, ReadyBackend)
+    assert doc['providers']['github']['state'] == 'not_due'  # the interval still applies after a real run
+
+
+def test_entra_is_absent_until_enabled_then_runs_isolated(tmp_path, monkeypatch):
+    tenant = '11111111-1111-1111-1111-111111111111'
+    base = make_config(tmp_path)
+    assert 'entra' not in ops_collect.provider_names(base)
+    providers = {**base['providers'], 'entra': {'enabled': True, 'tenant_id': tenant, 'client_id': tenant}}
+    cfg = make_config(tmp_path, providers=providers)
+    seen = []
+    monkeypatch.setattr(ops_collect, 'read_secret', seen.append)
+    monkeypatch.setattr(ops_collect.collect_entra, 'collect_entra',
+                        lambda config, backend, now: {**counts(received=2, inserted=2), 'drained': False, 'requests': 1})
+    others = {n: (lambda cfg, backend: counts()) for n in ops_collect.PROVIDERS}
+    entry = ops_collect.tick(cfg, NOW, {**others, 'entra': ops_collect.run_entra}, ReadyBackend)['providers']['entra']
+    assert entry['ok'] and entry['inserted'] == 2 and entry['possibly_truncated'] is True
+    assert seen == ['entra-client-secret']
+    with pytest.raises(collect_live.CollectionError):
+        make_config(tmp_path, providers={**providers, 'entra': {'enabled': True, 'tenant_id': 'x', 'client_id': tenant}})
+
+
+def test_region_forwarding_feeds_the_existing_rule():
+    infra = ops_collect.ROOT / 'infra'
+    home = json.loads((infra / 'aws-live.json').read_text())['Resources']
+    forward = json.loads((infra / 'aws-forward-region.json').read_text())['Resources']
+    assert home['Trail']['Properties']['IsMultiRegionTrail'] is True
+    rule = forward['ForwardRule']['Properties']
+    assert rule['State'] == 'ENABLED'  # write events only; the home rule also takes read-only events
+    assert set(rule['EventPattern']['detail-type']) == set(home['EventRule']['Properties']['EventPattern']['detail-type'])
+    statement = forward['ForwardRole']['Properties']['Policies'][0]['PolicyDocument']['Statement'][0]
+    assert statement['Action'] == 'events:PutEvents' and statement['Resource'] == rule['Targets'][0]['Arn']
