@@ -13,11 +13,13 @@ ml/models/
 *.pt
 !demo/demo_scores.csv
 !demo/demo_shap.parquet
+!results/live-eval-v1/*.csv
 
 # ── Runtime-generated files ───────────────────────────────────────────────
 # SQLite (local dev only — production uses PostgreSQL)
 data/events.db
 data/events/
+data/live/
 
 # Local build / intermediate artifacts (poster, diagram, doc unpacking)
 _logos/

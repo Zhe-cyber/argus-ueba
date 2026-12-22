@@ -1,0 +1,3577 @@
+{
+  "meta": {
+    "generated_at_utc": "2026-11-24T15:18:14.598770+00:00",
+    "now_used": "2026-11-24T15:18:07.531650+00:00",
+    "window": [
+      "2026-11-12",
+      "2026-11-22"
+    ],
+    "method_sha256": "4a44bb1602cb5297ce1ecfd2ca0d3651ad0c12b94cfb2d43777e58abd27eb3f2",
+    "method_version": "baseline-risk-score-v1.2",
+    "manifest_sha256": "d41e86a92cc24e6db706b161caef780a10d54f5f7c82592bcd7da6f2d7a2ffc0",
+    "comparator_status": "evaluated",
+    "mode": "backfill (recomputed from stored events)",
+    "script_git_commit": "097a4721eb898bb6d8c517f79fe7c37537074e8d",
+    "script_sha256": "92f1dbb4f456ba73c16128fc70881f42b49f228d3f3672090860d0d1162ad06e",
+    "rules": [
+      "specs/L7-live-evaluation-rules.md",
+      "specs/L7a-autoencoder-comparator-addendum.md",
+      "specs/L7b-coverage-clarification.md"
+    ],
+    "input_files": [
+      {
+        "role": "db",
+        "name": "events-copy.db",
+        "sha256": "7c79130a9bd1ab73b9489e5868f26cfb6639412b8546d9395642374a257844da"
+      },
+      {
+        "role": "groups",
+        "name": "workload-groups.json",
+        "sha256": "e125cc0fdc1affd538143e547bbb7bc4f6ab5d9ad21335c752f176b5bf816226"
+      },
+      {
+        "role": "bundle manifest",
+        "name": "manifest.json",
+        "sha256": "d41e86a92cc24e6db706b161caef780a10d54f5f7c82592bcd7da6f2d7a2ffc0"
+      },
+      {
+        "role": "loaded-manifest record",
+        "name": "live-ae-loaded.json",
+        "sha256": "5d4583fb86186b18a5a544496173cb249cf95a3b7b1c23c72ff116095905d7a8"
+      },
+      {
+        "role": "system accounts",
+        "name": "system-accounts.json",
+        "sha256": "facd8c0790bc02ed74a16bc769322e62ced6c3d671388c45afd4b68672380e97"
+      },
+      {
+        "role": "aws ledger",
+        "name": "ledger.db",
+        "sha256": "b6bfffd945eff542b2845842f4b85ad73f3eaf847a019cfd94385da792beb81c"
+      },
+      {
+        "role": "cloudflare ledger",
+        "name": "machine-ledger.db",
+        "sha256": "a4788b4027704e0712945b7e7867660a83d08a49ceddf69f69e65271aecc0ccb"
+      },
+      {
+        "role": "github ledger",
+        "name": "machine-ledger.db",
+        "sha256": "9d8112383e4ceb37344778c66de08441b005dd01e272c0ed69339d38ac14cd78"
+      },
+      {
+        "role": "run record",
+        "name": "run-S3-20261114T035909Z.json",
+        "sha256": "1f09e0a4dcd6ec1d065287d939bc6e2770f81f2d59082c1dd4cac873d5b309d2"
+      },
+      {
+        "role": "run record",
+        "name": "run-S4-20261115T021203Z.json",
+        "sha256": "0c61dc0734fbf5aed136fa2b9feeb0b1ba53e346df1d914d44f77ce876ebf167"
+      },
+      {
+        "role": "run record",
+        "name": "run-S1-20261115T130349Z.json",
+        "sha256": "388d88c2c721f4a0c16ffaa1bcba2bfbbfa23ffc848eb0d41f4c251bc172a837"
+      },
+      {
+        "role": "run record",
+        "name": "run-S2-20261115T131602Z.json",
+        "sha256": "bac1c48f97d2f6a1a1e0f876707479957a81d6673035f900e3e1e208b29a7c49"
+      },
+      {
+        "role": "run record",
+        "name": "run-S4-20261116T020418Z.json",
+        "sha256": "2f981c9f9549f387656d14fd386affa1fe535f6ee975e2c2aa13ac69cbf58490"
+      },
+      {
+        "role": "run record",
+        "name": "run-S1-20261116T130553Z.json",
+        "sha256": "44d2132d49c5ef5bbf54ffe1fd363a1ecdebbe96615ab142b56a2c52042a4ebd"
+      },
+      {
+        "role": "run record",
+        "name": "run-S2-20261116T132340Z.json",
+        "sha256": "1edd7254c561b919cb09b5280bedab85e3d2ae788aa2f6ff0606952979dc3376"
+      },
+      {
+        "role": "run record",
+        "name": "run-S1-20261117T130938Z.json",
+        "sha256": "d6ae605fd74e9c3e2fa21564572bf6b29fb52f045fb2ea364ea7bcedfab90e16"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-10-28-ticks.jsonl",
+        "sha256": "9ff78f430980fb50eed64b858b883bdf13d577f2b56d28f799e5494d190b0d66"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-10-29-ticks.jsonl",
+        "sha256": "bf952e0b59d0b3bfa3a0b92c0e22c558979800f4ecdb67a3d281f9ca5911db1b"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-10-30-ticks.jsonl",
+        "sha256": "dd50c9df7776944e26c19afba2eccee612597eeda7d001a599a75e1cda7fcf77"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-10-31-ticks.jsonl",
+        "sha256": "699c852bd2ad7b843e08d85ce46744c8460598c249668d733ea1a0ab1a877608"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-01-ticks.jsonl",
+        "sha256": "bee776d925de8984d7ad049ab3b43540d69784420b849db296c8217c27c9bf0d"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-02-ticks.jsonl",
+        "sha256": "1aee4032260eb8be6e871fd1228215314cb77c49c4b1cbca1162368dfc126bd2"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-03-ticks.jsonl",
+        "sha256": "79189aa95bf0ed22ac7aac33116769359a6f75b3b3f6d657fae720df42f660c2"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-04-ticks.jsonl",
+        "sha256": "2f121571feb14babdb2b68c7b3f5c45bec927fbb341d996c619650cd021aeb33"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-05-ticks.jsonl",
+        "sha256": "3ad5ec3e805cb2ddb51f80307ac08b894a27ba05adeefba0d5bac0cf65a416bc"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-06-ticks.jsonl",
+        "sha256": "032d976b93f7ef43d144699958e20a88cead0a6bed3ff7086b2eee80477c756b"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-07-ticks.jsonl",
+        "sha256": "10d6b5e27531c0707355cce5ab0729889ed4f9c5931fe119722dab362b2bc4ea"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-08-ticks.jsonl",
+        "sha256": "f0eadf41ad1d2b21242adc2f17dec54eaadbbe2f91f02e5f274a8d55fe28ecb9"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-09-ticks.jsonl",
+        "sha256": "673ff4611cb844b03fd3887c36f97734854a7889d161b0d1b1b55b5fe528c519"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-10-ticks.jsonl",
+        "sha256": "4a1018c46ec31cbe034d2a8ec013a4d465d14fcde9286daf64b6241f61ddfea5"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-11-ticks.jsonl",
+        "sha256": "645fda3e78ef9ebb2422d39d38af5be82c1f2e2d0a7d5390e84dbf53563fc08f"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-12-ticks.jsonl",
+        "sha256": "fa2d1ba38ab47a1931727df95041e72d18f7815fcadd6db2dd764abede038b5c"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-13-ticks.jsonl",
+        "sha256": "85569297ff4dfc2edee6718b7cbec689c7c28886eabce2584bf2c911915595ca"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-14-ticks.jsonl",
+        "sha256": "783e008f34bcf6e8857c670c2dee64c0ead0981b2c7eb9442ce99bb9187aa764"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-15-ticks.jsonl",
+        "sha256": "90f7cc84fcc71a3edf15e24a61736980989e5cb3eb00ba7b6986865bedc6f0f4"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-16-ticks.jsonl",
+        "sha256": "da9e53acd76312681e192ed9757a1caad61a68ebc3d4e00bde64e197fccc997e"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-17-ticks.jsonl",
+        "sha256": "8562dacd3bb702b66b839416e692499dd2e676762d6ae7b0ae40eeef4e21aae9"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-18-ticks.jsonl",
+        "sha256": "ab563bdcc85c489b3f9e3473264e77b8c06f22af5d2284b4114076615d48dd0e"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-19-ticks.jsonl",
+        "sha256": "95940d638e088e691f923eb1e0d118ea82465791fcb7cafe1c77bd390b4d7e18"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-20-ticks.jsonl",
+        "sha256": "847a3cf91ecbf58e1d9c6b3bd62a42f8732ffee53fcd1a6e1b9f690ef08c9419"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-21-ticks.jsonl",
+        "sha256": "0f6eceab9a5fdedd23afdacc6f2798b1543d1e8048625cfe9329af43a16126f4"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-22-ticks.jsonl",
+        "sha256": "c8ca8329a57f8652c97b1413ccb3604782450ed9932d6d8f230055b09fbad99d"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-23-ticks.jsonl",
+        "sha256": "c76d4630c5b392f000523eb1d1e2e8d487268d528084fa728835a8a6dcea98c2"
+      },
+      {
+        "role": "tick/status record",
+        "name": "2026-11-24-ticks.jsonl",
+        "sha256": "e70c3a3eeb46f97a7fc85503ec00a138815bc5d7555ec60ad7b511d79ff68dc1"
+      },
+      {
+        "role": "rules",
+        "name": "L7-live-evaluation-rules.md",
+        "sha256": "7853e91df43acfa3036f64667758d3c31df51d3f693d1083cd5ec2b1e67b9b79"
+      },
+      {
+        "role": "rules",
+        "name": "L7a-autoencoder-comparator-addendum.md",
+        "sha256": "77a9372b0400edd097c1e20a69a007bd6663deeacb8bc6be84ab995d83f58523"
+      },
+      {
+        "role": "rules",
+        "name": "L7b-coverage-clarification.md",
+        "sha256": "1ae3bf477390d6e62ace0ba07785b5fc8092a3017551a6af9dde47631d90ae7c"
+      }
+    ]
+  },
+  "method": {
+    "method_sha256": "4a44bb1602cb5297ce1ecfd2ca0d3651ad0c12b94cfb2d43777e58abd27eb3f2",
+    "version": "baseline-risk-score-v1.2",
+    "status": "method binding matches the running scorer"
+  },
+  "comparator": {
+    "manifest_sha256": "d41e86a92cc24e6db706b161caef780a10d54f5f7c82592bcd7da6f2d7a2ffc0",
+    "primary_threshold": 0.283617,
+    "secondary_threshold": 0.509095,
+    "deployment_loaded_manifest_sha256": "d41e86a92cc24e6db706b161caef780a10d54f5f7c82592bcd7da6f2d7a2ffc0",
+    "deployment_loaded_at_utc": "2026-11-22T04:13:18.907548+00:00",
+    "status": "evaluated",
+    "reason": null
+  },
+  "ambiguities_resolved": [
+    "L7 section 8 records no method sha256 (\"filled at commit\"); the expected value is the sha256 of config/baseline_method_v1_2.json at the L7 pre-registration commit 0959fc0 (the file is unchanged since a34a8ec).",
+    "Condition 1 (collector gap): a provider is \"running\" at each tick/status record whose provider entry is ok (a fresh successful fetch, or not-due after a successful one); gaps are measured between such points with 07:00 and 23:00 MYT as boundaries. A provider-day with no tick/status record at all is \"unknown\" (not evaluable).",
+    "Condition 2: planned calls = executor-ledger rows (L7b) incl. rows recorded as \"missed\" (counted, not confirmed) plus scenario run-record calls. Confirmed = ledger status provider_verified with its verification time, or a matching stored event (AWS requestID / Cloudflare ray ID, same account) ingested, both no later than 24 h after the day ends. A persona or GitHub-bot day with no ledger of its provider supplied is \"unknown\". A day with zero planned or scripted calls passes condition 2 vacuously (listed as such).",
+    "Condition 3: AWS (SQS queue, no page) is not applicable; for GitHub/Cloudflare a provider-day with no recorded fetch is \"unknown\". The fetch is attributed to the MYT day it ran on.",
+    "Scenario account-days are the accounts the scenario is designed to touch (S1: AWS role and Cloudflare token of persona-02; S2-S4: the AWS role), for every attempt, whether or not the calls succeeded; they are excluded from the normal comparison. The Cloudflare account of S2-S4 personas is reported beside the scenario but is a normal day.",
+    "Repeat rule: an attempt is evaluable only if all its scenario account-days are; attempt 2 is a permitted repeat only if attempt 1 (in the window) was not evaluable; any other repeat is reported and not counted.",
+    "Expected vs observed compares the AWS account-day tier (every scenario acts on its AWS role); for S1 the Cloudflare account and the group score are compared too, as additional rows.",
+    "Latency is measured from the first provider-confirmed scenario event of the attempt (any account) to the finding's first_raised_at; a finding first raised before the run started is reported as pre-existing.",
+    "The comparator counts are withheld (reported as not evaluated) unless the deployment's loaded-manifest record (live-ae-loaded.json) shows the pinned manifest (L7a section 2.3)."
+  ],
+  "executors_by_day": {
+    "2026-11-12": [
+      "pilot actor (aws): 21 claimed",
+      "pilot actor (cloudflare): 6 claimed",
+      "pilot actor (github): 2 claimed"
+    ],
+    "2026-11-13": [
+      "pilot actor (aws): 16 claimed",
+      "pilot actor (cloudflare): 6 claimed",
+      "pilot actor (github): 5 claimed"
+    ],
+    "2026-11-14": [
+      "reserved runner (closed V3 study): refused (288 actor ticks, 0 ok)",
+      "scenario script: S3 (1 calls)"
+    ],
+    "2026-11-15": [
+      "reserved runner (closed V3 study): refused (271 actor ticks, 0 ok)",
+      "scenario script: S4 (30 calls)",
+      "scenario script: S1 (35 calls)",
+      "scenario script: S2 (5 calls)"
+    ],
+    "2026-11-16": [
+      "scenario script: S4 (30 calls)",
+      "scenario script: S1 (6 calls)",
+      "scenario script: S2 (5 calls)"
+    ],
+    "2026-11-17": [
+      "scenario script: S1 (43 calls)"
+    ],
+    "2026-11-18": [
+      "no executor recorded"
+    ],
+    "2026-11-19": [
+      "no executor recorded"
+    ],
+    "2026-11-20": [
+      "no executor recorded"
+    ],
+    "2026-11-21": [
+      "no executor recorded"
+    ],
+    "2026-11-22": [
+      "no executor recorded"
+    ]
+  },
+  "coverage": [
+    {
+      "day": "2026-11-12",
+      "account": "AWSServiceRoleForResourceExplorer",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 10 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-12",
+      "account": "Cloudflare service 2fec3475",
+      "class": "persona",
+      "provider": "cloudflare",
+      "persona": "persona-06",
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 5 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "1 of 1 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 1,
+        "confirmed": 1
+      },
+      "condition_3": {
+        "status": "passed",
+        "detail": "0 of 45 fetches returned a full page of 100"
+      }
+    },
+    {
+      "day": "2026-11-12",
+      "account": "Cloudflare service 503c99dc",
+      "class": "persona",
+      "provider": "cloudflare",
+      "persona": "persona-01",
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 5 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "1 of 1 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 1,
+        "confirmed": 1
+      },
+      "condition_3": {
+        "status": "passed",
+        "detail": "0 of 45 fetches returned a full page of 100"
+      }
+    },
+    {
+      "day": "2026-11-12",
+      "account": "Cloudflare service 58e96233",
+      "class": "persona",
+      "provider": "cloudflare",
+      "persona": "persona-04",
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 5 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "1 of 1 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 1,
+        "confirmed": 1
+      },
+      "condition_3": {
+        "status": "passed",
+        "detail": "0 of 45 fetches returned a full page of 100"
+      }
+    },
+    {
+      "day": "2026-11-12",
+      "account": "Cloudflare service 9692e242",
+      "class": "persona",
+      "provider": "cloudflare",
+      "persona": "persona-05",
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 5 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "1 of 1 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 1,
+        "confirmed": 1
+      },
+      "condition_3": {
+        "status": "passed",
+        "detail": "0 of 45 fetches returned a full page of 100"
+      }
+    },
+    {
+      "day": "2026-11-12",
+      "account": "Cloudflare service a9fba2a2",
+      "class": "persona",
+      "provider": "cloudflare",
+      "persona": "persona-03",
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 5 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "1 of 1 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 1,
+        "confirmed": 1
+      },
+      "condition_3": {
+        "status": "passed",
+        "detail": "0 of 45 fetches returned a full page of 100"
+      }
+    },
+    {
+      "day": "2026-11-12",
+      "account": "Cloudflare service dc2d5df5",
+      "class": "persona",
+      "provider": "cloudflare",
+      "persona": "persona-02",
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 5 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "1 of 1 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 1,
+        "confirmed": 1
+      },
+      "condition_3": {
+        "status": "passed",
+        "detail": "0 of 45 fetches returned a full page of 100"
+      }
+    },
+    {
+      "day": "2026-11-12",
+      "account": "argus-readonly",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 10 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-12",
+      "account": "argus-ueba-actors-persona-01",
+      "class": "persona",
+      "provider": "aws",
+      "persona": "persona-01",
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 10 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "3 of 3 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 3,
+        "confirmed": 3
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-12",
+      "account": "argus-ueba-actors-persona-02",
+      "class": "persona",
+      "provider": "aws",
+      "persona": "persona-02",
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 10 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "5 of 5 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 5,
+        "confirmed": 5
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-12",
+      "account": "argus-ueba-actors-persona-03",
+      "class": "persona",
+      "provider": "aws",
+      "persona": "persona-03",
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 10 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "3 of 3 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 3,
+        "confirmed": 3
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-12",
+      "account": "argus-ueba-actors-persona-04",
+      "class": "persona",
+      "provider": "aws",
+      "persona": "persona-04",
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 10 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "5 of 5 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 5,
+        "confirmed": 5
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-12",
+      "account": "argus-ueba-actors-persona-05",
+      "class": "persona",
+      "provider": "aws",
+      "persona": "persona-05",
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 10 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "4 of 4 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 4,
+        "confirmed": 4
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-12",
+      "account": "argus-ueba-actors-persona-06",
+      "class": "persona",
+      "provider": "aws",
+      "persona": "persona-06",
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 10 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "1 of 1 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 1,
+        "confirmed": 1
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-12",
+      "account": "argus-ueba-actors-runner",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 10 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-12",
+      "account": "argus-workload-lab-sldlgidm[bot]",
+      "class": "github_bot",
+      "provider": "github",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 3: failed (45 of 45 fetches returned a full page of 100)"
+      ],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 5 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "2 of 2 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 2,
+        "confirmed": 2
+      },
+      "condition_3": {
+        "status": "failed",
+        "detail": "45 of 45 fetches returned a full page of 100"
+      }
+    },
+    {
+      "day": "2026-11-12",
+      "account": "resource-explorer-2.amazonaws.com",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 10 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-13",
+      "account": "AWSServiceRoleForResourceExplorer",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 120 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 120 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-13",
+      "account": "Cloudflare service 2fec3475",
+      "class": "persona",
+      "provider": "cloudflare",
+      "persona": "persona-06",
+      "has_events": false,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 95 min)",
+        "condition 2: failed (0 of 1 planned or scripted calls provider-confirmed within 24 h)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 95 min"
+      },
+      "condition_2": {
+        "status": "failed",
+        "detail": "0 of 1 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 1,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "passed",
+        "detail": "0 of 45 fetches returned a full page of 100"
+      }
+    },
+    {
+      "day": "2026-11-13",
+      "account": "Cloudflare service 503c99dc",
+      "class": "persona",
+      "provider": "cloudflare",
+      "persona": "persona-01",
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 95 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 95 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "1 of 1 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 1,
+        "confirmed": 1
+      },
+      "condition_3": {
+        "status": "passed",
+        "detail": "0 of 45 fetches returned a full page of 100"
+      }
+    },
+    {
+      "day": "2026-11-13",
+      "account": "Cloudflare service 58e96233",
+      "class": "persona",
+      "provider": "cloudflare",
+      "persona": "persona-04",
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 95 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 95 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "1 of 1 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 1,
+        "confirmed": 1
+      },
+      "condition_3": {
+        "status": "passed",
+        "detail": "0 of 45 fetches returned a full page of 100"
+      }
+    },
+    {
+      "day": "2026-11-13",
+      "account": "Cloudflare service 9692e242",
+      "class": "persona",
+      "provider": "cloudflare",
+      "persona": "persona-05",
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 95 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 95 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "1 of 1 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 1,
+        "confirmed": 1
+      },
+      "condition_3": {
+        "status": "passed",
+        "detail": "0 of 45 fetches returned a full page of 100"
+      }
+    },
+    {
+      "day": "2026-11-13",
+      "account": "Cloudflare service a9fba2a2",
+      "class": "persona",
+      "provider": "cloudflare",
+      "persona": "persona-03",
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 95 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 95 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "1 of 1 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 1,
+        "confirmed": 1
+      },
+      "condition_3": {
+        "status": "passed",
+        "detail": "0 of 45 fetches returned a full page of 100"
+      }
+    },
+    {
+      "day": "2026-11-13",
+      "account": "Cloudflare service dc2d5df5",
+      "class": "persona",
+      "provider": "cloudflare",
+      "persona": "persona-02",
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 95 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 95 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "1 of 1 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 1,
+        "confirmed": 1
+      },
+      "condition_3": {
+        "status": "passed",
+        "detail": "0 of 45 fetches returned a full page of 100"
+      }
+    },
+    {
+      "day": "2026-11-13",
+      "account": "Zhe-cyber",
+      "class": "other",
+      "provider": "github",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 95 min)",
+        "condition 3: failed (42 of 45 fetches returned a full page of 100)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 95 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "failed",
+        "detail": "42 of 45 fetches returned a full page of 100"
+      }
+    },
+    {
+      "day": "2026-11-13",
+      "account": "argus-readonly",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 120 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 120 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-13",
+      "account": "argus-ueba-actors-persona-01",
+      "class": "persona",
+      "provider": "aws",
+      "persona": "persona-01",
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 120 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 120 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "3 of 3 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 3,
+        "confirmed": 3
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-13",
+      "account": "argus-ueba-actors-persona-02",
+      "class": "persona",
+      "provider": "aws",
+      "persona": "persona-02",
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 120 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 120 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "2 of 2 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 2,
+        "confirmed": 2
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-13",
+      "account": "argus-ueba-actors-persona-03",
+      "class": "persona",
+      "provider": "aws",
+      "persona": "persona-03",
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 120 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 120 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "1 of 1 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 1,
+        "confirmed": 1
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-13",
+      "account": "argus-ueba-actors-persona-04",
+      "class": "persona",
+      "provider": "aws",
+      "persona": "persona-04",
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 120 min)",
+        "condition 2: failed (2 of 4 planned or scripted calls provider-confirmed within 24 h)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 120 min"
+      },
+      "condition_2": {
+        "status": "failed",
+        "detail": "2 of 4 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 4,
+        "confirmed": 2
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-13",
+      "account": "argus-ueba-actors-persona-05",
+      "class": "persona",
+      "provider": "aws",
+      "persona": "persona-05",
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 120 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 120 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "4 of 4 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 4,
+        "confirmed": 4
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-13",
+      "account": "argus-ueba-actors-persona-06",
+      "class": "persona",
+      "provider": "aws",
+      "persona": "persona-06",
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 120 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 120 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "2 of 2 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 2,
+        "confirmed": 2
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-13",
+      "account": "argus-ueba-actors-runner",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 120 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 120 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-13",
+      "account": "argus-workload-lab-sldlgidm[bot]",
+      "class": "github_bot",
+      "provider": "github",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 95 min)",
+        "condition 2: failed (4 of 5 planned or scripted calls provider-confirmed within 24 h)",
+        "condition 3: failed (42 of 45 fetches returned a full page of 100)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 95 min"
+      },
+      "condition_2": {
+        "status": "failed",
+        "detail": "4 of 5 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 5,
+        "confirmed": 4
+      },
+      "condition_3": {
+        "status": "failed",
+        "detail": "42 of 45 fetches returned a full page of 100"
+      }
+    },
+    {
+      "day": "2026-11-13",
+      "account": "cloudtrail.amazonaws.com",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 120 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 120 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-13",
+      "account": "resource-explorer-2.amazonaws.com",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 120 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 120 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-13",
+      "account": "vercel[bot]",
+      "class": "other",
+      "provider": "github",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 95 min)",
+        "condition 3: failed (42 of 45 fetches returned a full page of 100)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 95 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "failed",
+        "detail": "42 of 45 fetches returned a full page of 100"
+      }
+    },
+    {
+      "day": "2026-11-14",
+      "account": "AWSServiceRoleForResourceExplorer",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 5 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-14",
+      "account": "argus-readonly",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 5 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-14",
+      "account": "argus-ueba-actors-persona-04",
+      "class": "persona",
+      "provider": "aws",
+      "persona": "persona-04",
+      "has_events": true,
+      "scenario_account_day": true,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 5 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "1 of 1 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 1,
+        "confirmed": 1
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-14",
+      "account": "argus-ueba-actors-runner",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 5 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-14",
+      "account": "resource-explorer-2.amazonaws.com",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 5 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-15",
+      "account": "AWSServiceRoleForResourceExplorer",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 93 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 93 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-15",
+      "account": "Cloudflare service dc2d5df5",
+      "class": "persona",
+      "provider": "cloudflare",
+      "persona": "persona-02",
+      "has_events": false,
+      "scenario_account_day": true,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 93 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 93 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "passed",
+        "detail": "0 of 44 fetches returned a full page of 100"
+      }
+    },
+    {
+      "day": "2026-11-15",
+      "account": "argus-readonly",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 93 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 93 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-15",
+      "account": "argus-ueba-actors-persona-02",
+      "class": "persona",
+      "provider": "aws",
+      "persona": "persona-02",
+      "has_events": true,
+      "scenario_account_day": true,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 93 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 93 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "35 of 35 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 35,
+        "confirmed": 35
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-15",
+      "account": "argus-ueba-actors-persona-05",
+      "class": "persona",
+      "provider": "aws",
+      "persona": "persona-05",
+      "has_events": true,
+      "scenario_account_day": true,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 93 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 93 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "5 of 5 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 5,
+        "confirmed": 5
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-15",
+      "account": "argus-ueba-actors-persona-06",
+      "class": "persona",
+      "provider": "aws",
+      "persona": "persona-06",
+      "has_events": true,
+      "scenario_account_day": true,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 93 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 93 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "30 of 30 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 30,
+        "confirmed": 30
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-15",
+      "account": "argus-ueba-actors-runner",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 93 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 93 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-15",
+      "account": "cloudtrail.amazonaws.com",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 93 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 93 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-15",
+      "account": "resource-explorer-2.amazonaws.com",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 93 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 93 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-16",
+      "account": "AWSServiceRoleForResourceExplorer",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 5 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-16",
+      "account": "Cloudflare service dc2d5df5",
+      "class": "persona",
+      "provider": "cloudflare",
+      "persona": "persona-02",
+      "has_events": false,
+      "scenario_account_day": true,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 5 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "passed",
+        "detail": "0 of 46 fetches returned a full page of 100"
+      }
+    },
+    {
+      "day": "2026-11-16",
+      "account": "argus-readonly",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 5 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-16",
+      "account": "argus-ueba-actors-persona-02",
+      "class": "persona",
+      "provider": "aws",
+      "persona": "persona-02",
+      "has_events": true,
+      "scenario_account_day": true,
+      "status": "not evaluable",
+      "failed": [
+        "condition 2: failed (5 of 6 planned or scripted calls provider-confirmed within 24 h)"
+      ],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 5 min"
+      },
+      "condition_2": {
+        "status": "failed",
+        "detail": "5 of 6 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 6,
+        "confirmed": 5
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-16",
+      "account": "argus-ueba-actors-persona-05",
+      "class": "persona",
+      "provider": "aws",
+      "persona": "persona-05",
+      "has_events": true,
+      "scenario_account_day": true,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 5 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "5 of 5 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 5,
+        "confirmed": 5
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-16",
+      "account": "argus-ueba-actors-persona-06",
+      "class": "persona",
+      "provider": "aws",
+      "persona": "persona-06",
+      "has_events": true,
+      "scenario_account_day": true,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 5 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "30 of 30 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 30,
+        "confirmed": 30
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-16",
+      "account": "argus-ueba-actors-runner",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 5 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-16",
+      "account": "resource-explorer-2.amazonaws.com",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 5 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-17",
+      "account": "AWSServiceRoleForResourceExplorer",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 10 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-17",
+      "account": "Cloudflare service dc2d5df5",
+      "class": "persona",
+      "provider": "cloudflare",
+      "persona": "persona-02",
+      "has_events": true,
+      "scenario_account_day": true,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 7 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "8 of 8 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 8,
+        "confirmed": 8
+      },
+      "condition_3": {
+        "status": "passed",
+        "detail": "0 of 33 fetches returned a full page of 100"
+      }
+    },
+    {
+      "day": "2026-11-17",
+      "account": "Zhe-cyber",
+      "class": "other",
+      "provider": "github",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 3: failed (33 of 33 fetches returned a full page of 100)"
+      ],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 7 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "failed",
+        "detail": "33 of 33 fetches returned a full page of 100"
+      }
+    },
+    {
+      "day": "2026-11-17",
+      "account": "argus-readonly",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 10 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-17",
+      "account": "argus-ueba-actors-persona-02",
+      "class": "persona",
+      "provider": "aws",
+      "persona": "persona-02",
+      "has_events": true,
+      "scenario_account_day": true,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 10 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "35 of 35 planned or scripted calls provider-confirmed within 24 h",
+        "planned": 35,
+        "confirmed": 35
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-17",
+      "account": "argus-ueba-actors-runner",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 10 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-17",
+      "account": "cloudtrail.amazonaws.com",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 10 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-17",
+      "account": "resource-explorer-2.amazonaws.com",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 10 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-18",
+      "account": "AWSServiceRoleForResourceExplorer",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 5 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-18",
+      "account": "argus-readonly",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 5 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-18",
+      "account": "resource-explorer-2.amazonaws.com",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 5 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-19",
+      "account": "AWSServiceRoleForResourceExplorer",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 10 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-19",
+      "account": "argus-readonly",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 10 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-19",
+      "account": "resource-explorer-2.amazonaws.com",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "evaluable",
+      "failed": [],
+      "condition_1": {
+        "status": "passed",
+        "detail": "longest gap 07:00-23:00 MYT: 10 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-20",
+      "account": "AWSServiceRoleForResourceExplorer",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 339 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 339 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-20",
+      "account": "argus-readonly",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 339 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 339 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-20",
+      "account": "cloudtrail.amazonaws.com",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 339 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 339 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-20",
+      "account": "resource-explorer-2.amazonaws.com",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 339 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 339 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-21",
+      "account": "AWSServiceRoleForResourceExplorer",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 960 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 960 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-21",
+      "account": "cloudtrail.amazonaws.com",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 960 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 960 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-21",
+      "account": "resource-explorer-2.amazonaws.com",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 960 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 960 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-22",
+      "account": "AWSServiceRoleForResourceExplorer",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 311 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 311 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-22",
+      "account": "argus-readonly",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 311 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 311 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-22",
+      "account": "cloudtrail.amazonaws.com",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 311 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 311 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    },
+    {
+      "day": "2026-11-22",
+      "account": "resource-explorer-2.amazonaws.com",
+      "class": "infrastructure",
+      "provider": "aws",
+      "persona": null,
+      "has_events": true,
+      "scenario_account_day": false,
+      "status": "not evaluable",
+      "failed": [
+        "condition 1: failed (longest gap 07:00-23:00 MYT: 311 min)"
+      ],
+      "condition_1": {
+        "status": "failed",
+        "detail": "longest gap 07:00-23:00 MYT: 311 min"
+      },
+      "condition_2": {
+        "status": "passed",
+        "detail": "no claimed or scripted calls (vacuous)",
+        "planned": 0,
+        "confirmed": 0
+      },
+      "condition_3": {
+        "status": "not_applicable",
+        "detail": "AWS is read from a queue (no bounded page)"
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario": "S1",
+      "persona": "persona-02",
+      "expected": "High",
+      "attempts": [
+        {
+          "scenario": "S1",
+          "attempt": 1,
+          "run_record": "run-S1-20261115T130349Z.json",
+          "persona": "persona-02",
+          "day": "2026-11-15",
+          "started_utc": "2026-11-15T13:01:33.023818+00:00",
+          "aborted": null,
+          "cloudflare_part": "not started: FileNotFoundError",
+          "scripted_calls": 35,
+          "scripted_calls_confirmed": 35,
+          "first_confirmed_event_utc": "2026-11-15T13:01:39+00:00",
+          "status": "not evaluable",
+          "counted": false,
+          "note": null,
+          "accounts": [
+            {
+              "account": "argus-ueba-actors-persona-02",
+              "provider": "aws",
+              "day": "2026-11-15",
+              "scenario_account_day": true,
+              "coverage": "not evaluable",
+              "failed_conditions": [
+                "condition 1: failed (longest gap 07:00-23:00 MYT: 93 min)"
+              ],
+              "score": 87,
+              "tier": "High",
+              "signals": {
+                "new_action": 0.6,
+                "new_resource": 0.923,
+                "unusual_hours": 1.0,
+                "volume": 1.0,
+                "sensitive_new": 0.923
+              },
+              "facts": [
+                "1 action kind(s) never seen in the last 28 days: ListObjects",
+                "4 resource(s) never seen in the last 28 days: argus-ueba-actors-<account>-confidential, argus-ueba-actors-<account>-p04, argus-ueba-actors-<account>-p05, +1 more",
+                "100% of today's events fall outside this account's usual hours (MYT)",
+                "35 events today; median active day is 4 (8.8x)",
+                "1 sensitive resource(s) not seen before: argus-ueba-actors-<account>-confidential"
+              ],
+              "finding": {
+                "first_raised_at": "2026-11-15T16:00:27.985913+00:00",
+                "first_tier": "High",
+                "current_tier": "High",
+                "status": "Open",
+                "auto_resolved": null,
+                "existed_before_scenario": false,
+                "latency_minutes": 178.8
+              },
+              "stored_live_row": {
+                "score": 87,
+                "tier": "High",
+                "scored_mode": "ingest"
+              },
+              "autoencoder": {
+                "status": "scored",
+                "score": 13.0228,
+                "flagged_primary": true,
+                "flagged_secondary": true,
+                "top_features": [
+                  {
+                    "feature": "volume_log_ratio",
+                    "label": "volume against a usual day",
+                    "share": 0.398664
+                  },
+                  {
+                    "feature": "outside_usual_hours_share",
+                    "label": "activity outside usual hours",
+                    "share": 0.266007
+                  },
+                  {
+                    "feature": "event_count_log",
+                    "label": "number of events",
+                    "share": 0.210948
+                  }
+                ]
+              }
+            },
+            {
+              "account": "Cloudflare service dc2d5df5",
+              "provider": "cloudflare",
+              "day": "2026-11-15",
+              "scenario_account_day": true,
+              "coverage": "not evaluable",
+              "failed_conditions": [
+                "condition 1: failed (longest gap 07:00-23:00 MYT: 93 min)"
+              ],
+              "score": null,
+              "tier": "No activity",
+              "signals": {},
+              "facts": [],
+              "finding": null,
+              "stored_live_row": null,
+              "autoencoder": {
+                "status": "not_scored",
+                "reason": "No activity on this day."
+              }
+            }
+          ]
+        },
+        {
+          "scenario": "S1",
+          "attempt": 2,
+          "run_record": "run-S1-20261116T130553Z.json",
+          "persona": "persona-02",
+          "day": "2026-11-16",
+          "started_utc": "2026-11-16T13:05:26.448382+00:00",
+          "aborted": "ReadTimeoutError",
+          "cloudflare_part": null,
+          "scripted_calls": 6,
+          "scripted_calls_confirmed": 5,
+          "first_confirmed_event_utc": "2026-11-16T13:05:32+00:00",
+          "status": "not evaluable",
+          "counted": true,
+          "note": "repeat (L7 section 2): attempt 1 was not evaluable: condition 1: failed (longest gap 07:00-23:00 MYT: 93 min); condition 1: failed (longest gap 07:00-23:00 MYT: 93 min)",
+          "accounts": [
+            {
+              "account": "argus-ueba-actors-persona-02",
+              "provider": "aws",
+              "day": "2026-11-16",
+              "scenario_account_day": true,
+              "coverage": "not evaluable",
+              "failed_conditions": [
+                "condition 2: failed (5 of 6 planned or scripted calls provider-confirmed within 24 h)"
+              ],
+              "score": 2,
+              "tier": "Low",
+              "signals": {
+                "new_action": 0.0,
+                "new_resource": 0.0,
+                "unusual_hours": 0.0,
+                "volume": 0.107,
+                "sensitive_new": 0.0
+              },
+              "facts": [
+                "5 events today; median active day is 4 (1.2x)"
+              ],
+              "finding": null,
+              "stored_live_row": {
+                "score": 2,
+                "tier": "Low",
+                "scored_mode": "ingest"
+              },
+              "autoencoder": {
+                "status": "scored",
+                "score": 0.994246,
+                "flagged_primary": true,
+                "flagged_secondary": true,
+                "top_features": [
+                  {
+                    "feature": "unique_resources",
+                    "label": "distinct resources",
+                    "share": 0.654985
+                  },
+                  {
+                    "feature": "action_mix_js_distance",
+                    "label": "change in action mix",
+                    "share": 0.260809
+                  },
+                  {
+                    "feature": "new_resource_share",
+                    "label": "new resources",
+                    "share": 0.029299
+                  }
+                ]
+              },
+              "side_by_side": "autoencoder only"
+            },
+            {
+              "account": "Cloudflare service dc2d5df5",
+              "provider": "cloudflare",
+              "day": "2026-11-16",
+              "scenario_account_day": true,
+              "coverage": "evaluable",
+              "failed_conditions": [],
+              "score": null,
+              "tier": "No activity",
+              "signals": {},
+              "facts": [],
+              "finding": null,
+              "stored_live_row": null,
+              "autoencoder": {
+                "status": "not_scored",
+                "reason": "No activity on this day."
+              },
+              "side_by_side": "baseline No activity"
+            }
+          ]
+        },
+        {
+          "scenario": "S1",
+          "attempt": 3,
+          "run_record": "run-S1-20261117T130938Z.json",
+          "persona": "persona-02",
+          "day": "2026-11-17",
+          "started_utc": "2026-11-17T13:06:44.778504+00:00",
+          "aborted": null,
+          "cloudflare_part": "done",
+          "scripted_calls": 43,
+          "scripted_calls_confirmed": 43,
+          "first_confirmed_event_utc": "2026-11-17T13:06:51+00:00",
+          "status": "evaluable",
+          "counted": false,
+          "note": "beyond the one repeat L7 section 2 allows; not counted",
+          "accounts": [
+            {
+              "account": "argus-ueba-actors-persona-02",
+              "provider": "aws",
+              "day": "2026-11-17",
+              "scenario_account_day": true,
+              "coverage": "evaluable",
+              "failed_conditions": [],
+              "score": 15,
+              "tier": "Low",
+              "signals": {
+                "new_action": 0.0,
+                "new_resource": 0.0,
+                "unusual_hours": 0.0,
+                "volume": 1.0,
+                "sensitive_new": 0.0
+              },
+              "facts": [
+                "35 events today; median active day is 4 (8.8x)"
+              ],
+              "finding": null,
+              "stored_live_row": {
+                "score": 15,
+                "tier": "Low",
+                "scored_mode": "ingest"
+              },
+              "autoencoder": {
+                "status": "scored",
+                "score": 5.498192,
+                "flagged_primary": true,
+                "flagged_secondary": true,
+                "top_features": [
+                  {
+                    "feature": "volume_log_ratio",
+                    "label": "volume against a usual day",
+                    "share": 0.489163
+                  },
+                  {
+                    "feature": "event_count_log",
+                    "label": "number of events",
+                    "share": 0.405233
+                  },
+                  {
+                    "feature": "unique_resources",
+                    "label": "distinct resources",
+                    "share": 0.065029
+                  }
+                ]
+              }
+            },
+            {
+              "account": "Cloudflare service dc2d5df5",
+              "provider": "cloudflare",
+              "day": "2026-11-17",
+              "scenario_account_day": true,
+              "coverage": "evaluable",
+              "failed_conditions": [],
+              "score": 35,
+              "tier": "Medium",
+              "signals": {
+                "new_action": 0.0,
+                "new_resource": 0.0,
+                "unusual_hours": 1.0,
+                "volume": 1.0,
+                "sensitive_new": 0.0
+              },
+              "facts": [
+                "8 resource(s) never seen in the last 28 days: argus-machine-lab.argus-lab-e98718.workers.dev/workloads/per",
+                "This account showed new resources on 9 of 9 recent active days, so novelty is discounted.",
+                "100% of today's events fall outside this account's usual hours (MYT)",
+                "8 events today; median active day is 1 (8.0x)"
+              ],
+              "finding": {
+                "first_raised_at": "2026-11-17T23:04:47.320075+00:00",
+                "first_tier": "Medium",
+                "current_tier": "Medium",
+                "status": "Open",
+                "auto_resolved": null,
+                "existed_before_scenario": false,
+                "latency_minutes": 597.9
+              },
+              "stored_live_row": {
+                "score": 35,
+                "tier": "Medium",
+                "scored_mode": "ingest"
+              },
+              "autoencoder": {
+                "status": "scored",
+                "score": 14.014306,
+                "flagged_primary": true,
+                "flagged_secondary": true,
+                "top_features": [
+                  {
+                    "feature": "unique_resources",
+                    "label": "distinct resources",
+                    "share": 0.455653
+                  },
+                  {
+                    "feature": "outside_usual_hours_share",
+                    "label": "activity outside usual hours",
+                    "share": 0.24747
+                  },
+                  {
+                    "feature": "volume_log_ratio",
+                    "label": "volume against a usual day",
+                    "share": 0.188006
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "outcome": "not evaluable",
+      "expected_vs_observed": [
+        {
+          "account": "argus-ueba-actors-persona-02",
+          "basis": "AWS account-day (primary)",
+          "observed": "Low",
+          "result": "lower"
+        },
+        {
+          "account": "Cloudflare service dc2d5df5",
+          "basis": "Cloudflare account-day",
+          "observed": "No activity",
+          "result": "not comparable (No activity)"
+        },
+        {
+          "basis": "cross-cloud group score",
+          "observed": "Low",
+          "result": "lower"
+        }
+      ],
+      "group": {
+        "score": 2,
+        "tier": "Low",
+        "members": [
+          {
+            "source": "aws_cloudtrail",
+            "score": 2
+          },
+          {
+            "source": "cloudflare_access",
+            "score": null
+          }
+        ]
+      },
+      "carry_over": [
+        {
+          "account": "argus-ueba-actors-persona-02",
+          "next_evaluable_day": "2026-11-17",
+          "follows_scenario": true,
+          "score": 15,
+          "tier": "Low",
+          "facts": [
+            "35 events today; median active day is 4 (8.8x)"
+          ]
+        },
+        {
+          "account": "Cloudflare service dc2d5df5",
+          "next_evaluable_day": "2026-11-17",
+          "follows_scenario": true,
+          "score": 35,
+          "tier": "Medium",
+          "facts": [
+            "8 resource(s) never seen in the last 28 days: argus-machine-lab.argus-lab-e98718.workers.dev/workloads/per",
+            "This account showed new resources on 9 of 9 recent active days, so novelty is discounted.",
+            "100% of today's events fall outside this account's usual hours (MYT)",
+            "8 events today; median active day is 1 (8.0x)"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "S2",
+      "persona": "persona-05",
+      "expected": "Low",
+      "attempts": [
+        {
+          "scenario": "S2",
+          "attempt": 1,
+          "run_record": "run-S2-20261115T131602Z.json",
+          "persona": "persona-05",
+          "day": "2026-11-15",
+          "started_utc": "2026-11-15T13:07:43.456012+00:00",
+          "aborted": null,
+          "cloudflare_part": null,
+          "scripted_calls": 5,
+          "scripted_calls_confirmed": 5,
+          "first_confirmed_event_utc": "2026-11-15T13:07:56+00:00",
+          "status": "not evaluable",
+          "counted": false,
+          "note": null,
+          "accounts": [
+            {
+              "account": "argus-ueba-actors-persona-05",
+              "provider": "aws",
+              "day": "2026-11-15",
+              "scenario_account_day": true,
+              "coverage": "not evaluable",
+              "failed_conditions": [
+                "condition 1: failed (longest gap 07:00-23:00 MYT: 93 min)"
+              ],
+              "score": 22,
+              "tier": "Low",
+              "signals": {
+                "new_action": 0.0,
+                "new_resource": 0.0,
+                "unusual_hours": 1.0,
+                "volume": 0.107,
+                "sensitive_new": 0.0
+              },
+              "facts": [
+                "100% of today's events fall outside this account's usual hours (MYT)",
+                "5 events today; median active day is 4 (1.2x)"
+              ],
+              "finding": null,
+              "stored_live_row": {
+                "score": 22,
+                "tier": "Low",
+                "scored_mode": "ingest"
+              },
+              "autoencoder": {
+                "status": "scored",
+                "score": 3.698236,
+                "flagged_primary": true,
+                "flagged_secondary": true,
+                "top_features": [
+                  {
+                    "feature": "outside_usual_hours_share",
+                    "label": "activity outside usual hours",
+                    "share": 0.765713
+                  },
+                  {
+                    "feature": "volume_log_ratio",
+                    "label": "volume against a usual day",
+                    "share": 0.097708
+                  },
+                  {
+                    "feature": "event_count_log",
+                    "label": "number of events",
+                    "share": 0.070377
+                  }
+                ]
+              }
+            },
+            {
+              "account": "Cloudflare service 9692e242",
+              "provider": "cloudflare",
+              "day": "2026-11-15",
+              "scenario_account_day": false,
+              "coverage": "no account-day",
+              "failed_conditions": [],
+              "score": null,
+              "tier": "No activity",
+              "signals": {},
+              "facts": [],
+              "finding": null,
+              "stored_live_row": null,
+              "autoencoder": {
+                "status": "not_scored",
+                "reason": "No activity on this day."
+              }
+            }
+          ]
+        },
+        {
+          "scenario": "S2",
+          "attempt": 2,
+          "run_record": "run-S2-20261116T132340Z.json",
+          "persona": "persona-05",
+          "day": "2026-11-16",
+          "started_utc": "2026-11-16T13:15:22.429168+00:00",
+          "aborted": null,
+          "cloudflare_part": null,
+          "scripted_calls": 5,
+          "scripted_calls_confirmed": 5,
+          "first_confirmed_event_utc": "2026-11-16T13:15:29+00:00",
+          "status": "evaluable",
+          "counted": true,
+          "note": "repeat (L7 section 2): attempt 1 was not evaluable: condition 1: failed (longest gap 07:00-23:00 MYT: 93 min)",
+          "accounts": [
+            {
+              "account": "argus-ueba-actors-persona-05",
+              "provider": "aws",
+              "day": "2026-11-16",
+              "scenario_account_day": true,
+              "coverage": "evaluable",
+              "failed_conditions": [],
+              "score": 2,
+              "tier": "Low",
+              "signals": {
+                "new_action": 0.0,
+                "new_resource": 0.0,
+                "unusual_hours": 0.0,
+                "volume": 0.107,
+                "sensitive_new": 0.0
+              },
+              "facts": [
+                "5 events today; median active day is 4 (1.2x)"
+              ],
+              "finding": null,
+              "stored_live_row": {
+                "score": 2,
+                "tier": "Low",
+                "scored_mode": "ingest"
+              },
+              "autoencoder": {
+                "status": "scored",
+                "score": 0.52467,
+                "flagged_primary": true,
+                "flagged_secondary": true,
+                "top_features": [
+                  {
+                    "feature": "unique_actions",
+                    "label": "distinct actions",
+                    "share": 0.489489
+                  },
+                  {
+                    "feature": "event_count_log",
+                    "label": "number of events",
+                    "share": 0.187985
+                  },
+                  {
+                    "feature": "volume_log_ratio",
+                    "label": "volume against a usual day",
+                    "share": 0.138539
+                  }
+                ]
+              },
+              "side_by_side": "autoencoder only"
+            },
+            {
+              "account": "Cloudflare service 9692e242",
+              "provider": "cloudflare",
+              "day": "2026-11-16",
+              "scenario_account_day": false,
+              "coverage": "no account-day",
+              "failed_conditions": [],
+              "score": null,
+              "tier": "No activity",
+              "signals": {},
+              "facts": [],
+              "finding": null,
+              "stored_live_row": null,
+              "autoencoder": {
+                "status": "not_scored",
+                "reason": "No activity on this day."
+              },
+              "side_by_side": "baseline No activity"
+            }
+          ]
+        }
+      ],
+      "outcome": "evaluable",
+      "expected_vs_observed": [
+        {
+          "account": "argus-ueba-actors-persona-05",
+          "basis": "AWS account-day (primary)",
+          "observed": "Low",
+          "result": "matched"
+        }
+      ],
+      "carry_over": [
+        {
+          "account": "argus-ueba-actors-persona-05",
+          "next_evaluable_day": null
+        }
+      ]
+    },
+    {
+      "scenario": "S3",
+      "persona": "persona-04",
+      "expected": "Medium",
+      "attempts": [
+        {
+          "scenario": "S3",
+          "attempt": 1,
+          "run_record": "run-S3-20261114T035909Z.json",
+          "persona": "persona-04",
+          "day": "2026-11-14",
+          "started_utc": "2026-11-14T03:59:04.558168+00:00",
+          "aborted": null,
+          "cloudflare_part": null,
+          "scripted_calls": 1,
+          "scripted_calls_confirmed": 1,
+          "first_confirmed_event_utc": "2026-11-14T03:59:10+00:00",
+          "status": "evaluable",
+          "counted": true,
+          "note": null,
+          "accounts": [
+            {
+              "account": "argus-ueba-actors-persona-04",
+              "provider": "aws",
+              "day": "2026-11-14",
+              "scenario_account_day": true,
+              "coverage": "evaluable",
+              "failed_conditions": [],
+              "score": 30,
+              "tier": "Medium",
+              "signals": {
+                "new_action": 0.0,
+                "new_resource": 0.554,
+                "unusual_hours": 0.0,
+                "volume": 0.0,
+                "sensitive_new": 0.923
+              },
+              "facts": [
+                "1 resource(s) never seen in the last 28 days: argus-ueba-actors-<account>-confidential",
+                "1 sensitive resource(s) not seen before: argus-ueba-actors-<account>-confidential",
+                "First access to a sensitive resource in the last 28 days: argus-ueba-actors-<account>-confidential (minimum tier Medium)"
+              ],
+              "finding": {
+                "first_raised_at": "2026-11-15T16:00:27.985913+00:00",
+                "first_tier": "Medium",
+                "current_tier": "Medium",
+                "status": "Open",
+                "auto_resolved": null,
+                "existed_before_scenario": false,
+                "latency_minutes": 2161.3
+              },
+              "stored_live_row": {
+                "score": 30,
+                "tier": "Medium",
+                "scored_mode": "ingest"
+              },
+              "autoencoder": {
+                "status": "scored",
+                "score": 0.747936,
+                "flagged_primary": true,
+                "flagged_secondary": true,
+                "top_features": [
+                  {
+                    "feature": "volume_log_ratio",
+                    "label": "volume against a usual day",
+                    "share": 0.49471
+                  },
+                  {
+                    "feature": "new_resource_share",
+                    "label": "new resources",
+                    "share": 0.317929
+                  },
+                  {
+                    "feature": "action_mix_js_distance",
+                    "label": "change in action mix",
+                    "share": 0.094319
+                  }
+                ]
+              },
+              "side_by_side": "both"
+            },
+            {
+              "account": "Cloudflare service 58e96233",
+              "provider": "cloudflare",
+              "day": "2026-11-14",
+              "scenario_account_day": false,
+              "coverage": "no account-day",
+              "failed_conditions": [],
+              "score": null,
+              "tier": "No activity",
+              "signals": {},
+              "facts": [],
+              "finding": null,
+              "stored_live_row": null,
+              "autoencoder": {
+                "status": "not_scored",
+                "reason": "No activity on this day."
+              },
+              "side_by_side": "baseline No activity"
+            }
+          ]
+        }
+      ],
+      "outcome": "evaluable",
+      "expected_vs_observed": [
+        {
+          "account": "argus-ueba-actors-persona-04",
+          "basis": "AWS account-day (primary)",
+          "observed": "Medium",
+          "result": "matched"
+        }
+      ],
+      "carry_over": [
+        {
+          "account": "argus-ueba-actors-persona-04",
+          "next_evaluable_day": null
+        }
+      ]
+    },
+    {
+      "scenario": "S4",
+      "persona": "persona-06",
+      "expected": "Low or Medium",
+      "attempts": [
+        {
+          "scenario": "S4",
+          "attempt": 1,
+          "run_record": "run-S4-20261115T021203Z.json",
+          "persona": "persona-06",
+          "day": "2026-11-15",
+          "started_utc": "2026-11-15T02:10:18.940472+00:00",
+          "aborted": null,
+          "cloudflare_part": null,
+          "scripted_calls": 30,
+          "scripted_calls_confirmed": 30,
+          "first_confirmed_event_utc": "2026-11-15T02:10:23+00:00",
+          "status": "not evaluable",
+          "counted": false,
+          "note": null,
+          "accounts": [
+            {
+              "account": "argus-ueba-actors-persona-06",
+              "provider": "aws",
+              "day": "2026-11-15",
+              "scenario_account_day": true,
+              "coverage": "not evaluable",
+              "failed_conditions": [
+                "condition 1: failed (longest gap 07:00-23:00 MYT: 93 min)"
+              ],
+              "score": 15,
+              "tier": "Low",
+              "signals": {
+                "new_action": 0.0,
+                "new_resource": 0.0,
+                "unusual_hours": 0.0,
+                "volume": 1.0,
+                "sensitive_new": 0.0
+              },
+              "facts": [
+                "30 events today; median active day is 2 (15.0x)"
+              ],
+              "finding": null,
+              "stored_live_row": {
+                "score": 15,
+                "tier": "Low",
+                "scored_mode": "ingest"
+              },
+              "autoencoder": {
+                "status": "scored",
+                "score": 9.479847,
+                "flagged_primary": true,
+                "flagged_secondary": true,
+                "top_features": [
+                  {
+                    "feature": "volume_log_ratio",
+                    "label": "volume against a usual day",
+                    "share": 0.497645
+                  },
+                  {
+                    "feature": "event_count_log",
+                    "label": "number of events",
+                    "share": 0.208867
+                  },
+                  {
+                    "feature": "hour_profile_js_distance",
+                    "label": "change in hours of activity",
+                    "share": 0.107706
+                  }
+                ]
+              }
+            },
+            {
+              "account": "Cloudflare service 2fec3475",
+              "provider": "cloudflare",
+              "day": "2026-11-15",
+              "scenario_account_day": false,
+              "coverage": "no account-day",
+              "failed_conditions": [],
+              "score": null,
+              "tier": "No activity",
+              "signals": {},
+              "facts": [],
+              "finding": null,
+              "stored_live_row": null,
+              "autoencoder": {
+                "status": "not_scored",
+                "reason": "No activity on this day."
+              }
+            }
+          ]
+        },
+        {
+          "scenario": "S4",
+          "attempt": 2,
+          "run_record": "run-S4-20261116T020418Z.json",
+          "persona": "persona-06",
+          "day": "2026-11-16",
+          "started_utc": "2026-11-16T02:02:27.936675+00:00",
+          "aborted": null,
+          "cloudflare_part": null,
+          "scripted_calls": 30,
+          "scripted_calls_confirmed": 30,
+          "first_confirmed_event_utc": "2026-11-16T02:02:34+00:00",
+          "status": "evaluable",
+          "counted": true,
+          "note": "repeat (L7 section 2): attempt 1 was not evaluable: condition 1: failed (longest gap 07:00-23:00 MYT: 93 min)",
+          "accounts": [
+            {
+              "account": "argus-ueba-actors-persona-06",
+              "provider": "aws",
+              "day": "2026-11-16",
+              "scenario_account_day": true,
+              "coverage": "evaluable",
+              "failed_conditions": [],
+              "score": 15,
+              "tier": "Low",
+              "signals": {
+                "new_action": 0.0,
+                "new_resource": 0.0,
+                "unusual_hours": 0.0,
+                "volume": 1.0,
+                "sensitive_new": 0.0
+              },
+              "facts": [
+                "30 events today; median active day is 2 (15.0x)"
+              ],
+              "finding": null,
+              "stored_live_row": {
+                "score": 15,
+                "tier": "Low",
+                "scored_mode": "ingest"
+              },
+              "autoencoder": {
+                "status": "scored",
+                "score": 7.745646,
+                "flagged_primary": true,
+                "flagged_secondary": true,
+                "top_features": [
+                  {
+                    "feature": "volume_log_ratio",
+                    "label": "volume against a usual day",
+                    "share": 0.54186
+                  },
+                  {
+                    "feature": "event_count_log",
+                    "label": "number of events",
+                    "share": 0.271853
+                  },
+                  {
+                    "feature": "unique_actions",
+                    "label": "distinct actions",
+                    "share": 0.086921
+                  }
+                ]
+              },
+              "side_by_side": "autoencoder only"
+            },
+            {
+              "account": "Cloudflare service 2fec3475",
+              "provider": "cloudflare",
+              "day": "2026-11-16",
+              "scenario_account_day": false,
+              "coverage": "no account-day",
+              "failed_conditions": [],
+              "score": null,
+              "tier": "No activity",
+              "signals": {},
+              "facts": [],
+              "finding": null,
+              "stored_live_row": null,
+              "autoencoder": {
+                "status": "not_scored",
+                "reason": "No activity on this day."
+              },
+              "side_by_side": "baseline No activity"
+            }
+          ]
+        }
+      ],
+      "outcome": "evaluable",
+      "expected_vs_observed": [
+        {
+          "account": "argus-ueba-actors-persona-06",
+          "basis": "AWS account-day (primary)",
+          "observed": "Low",
+          "result": "matched"
+        }
+      ],
+      "carry_over": [
+        {
+          "account": "argus-ueba-actors-persona-06",
+          "next_evaluable_day": null
+        }
+      ]
+    }
+  ],
+  "normal_comparison": {
+    "definition": "evaluable persona account-days (AWS role, Cloudflare token of persona-01..06), 12 Nov to the window end, excluding scenario account-days of that account",
+    "all": {
+      "account_days": 23,
+      "evaluable_N": 12,
+      "learning_L": 0,
+      "tiered_denominator": 12,
+      "low": 12,
+      "medium": 0,
+      "high": 0,
+      "pending": 0,
+      "not_evaluable": 11,
+      "not_evaluable_by_condition": {
+        "condition 1": 11,
+        "condition 2": 1
+      },
+      "alerting_days": [],
+      "autoencoder": {
+        "status": "evaluated",
+        "all_days": {
+          "scored": 12,
+          "flagged_primary": 1,
+          "flagged_secondary": 0
+        },
+        "excluding_12_nov": {
+          "scored": 0,
+          "flagged_primary": 0,
+          "flagged_secondary": 0
+        },
+        "calibration_day_note": "12 Nov 2026 is a calibration day of the comparator and inside the secondary 104 days",
+        "not_scored": []
+      }
+    },
+    "aws": {
+      "account_days": 12,
+      "evaluable_N": 6,
+      "learning_L": 0,
+      "tiered_denominator": 6,
+      "low": 6,
+      "medium": 0,
+      "high": 0,
+      "pending": 0,
+      "not_evaluable": 6,
+      "not_evaluable_by_condition": {
+        "condition 1": 6,
+        "condition 2": 1
+      },
+      "alerting_days": [],
+      "autoencoder": {
+        "status": "evaluated",
+        "all_days": {
+          "scored": 6,
+          "flagged_primary": 1,
+          "flagged_secondary": 0
+        },
+        "excluding_12_nov": {
+          "scored": 0,
+          "flagged_primary": 0,
+          "flagged_secondary": 0
+        },
+        "calibration_day_note": "12 Nov 2026 is a calibration day of the comparator and inside the secondary 104 days",
+        "not_scored": []
+      }
+    },
+    "cloudflare": {
+      "account_days": 11,
+      "evaluable_N": 6,
+      "learning_L": 0,
+      "tiered_denominator": 6,
+      "low": 6,
+      "medium": 0,
+      "high": 0,
+      "pending": 0,
+      "not_evaluable": 5,
+      "not_evaluable_by_condition": {
+        "condition 1": 5
+      },
+      "alerting_days": [],
+      "autoencoder": {
+        "status": "evaluated",
+        "all_days": {
+          "scored": 6,
+          "flagged_primary": 0,
+          "flagged_secondary": 0
+        },
+        "excluding_12_nov": {
+          "scored": 0,
+          "flagged_primary": 0,
+          "flagged_secondary": 0
+        },
+        "calibration_day_note": "12 Nov 2026 is a calibration day of the comparator and inside the secondary 104 days",
+        "not_scored": []
+      }
+    }
+  },
+  "reported_separately": {
+    "infrastructure": {
+      "account_days": 44,
+      "evaluable_N": 23,
+      "learning_L": 0,
+      "tiered_denominator": 23,
+      "low": 22,
+      "medium": 1,
+      "high": 0,
+      "pending": 0,
+      "not_evaluable": 21,
+      "not_evaluable_by_condition": {
+        "condition 1": 21
+      },
+      "alerting_days": [
+        {
+          "day": "2026-11-14",
+          "account": "argus-ueba-actors-runner",
+          "score": 30,
+          "tier": "Medium",
+          "facts": [
+            "1 resource(s) never seen in the last 28 days: roleArn",
+            "1 sensitive resource(s) not seen before: roleArn"
+          ],
+          "follows_scenario": false
+        }
+      ]
+    },
+    "github_bot": {
+      "account_days": 2,
+      "evaluable_N": 0,
+      "learning_L": 0,
+      "tiered_denominator": 0,
+      "low": 0,
+      "medium": 0,
+      "high": 0,
+      "pending": 0,
+      "not_evaluable": 2,
+      "not_evaluable_by_condition": {
+        "condition 3": 2,
+        "condition 1": 1,
+        "condition 2": 1
+      },
+      "alerting_days": []
+    },
+    "other": {
+      "account_days": 3,
+      "evaluable_N": 0,
+      "learning_L": 0,
+      "tiered_denominator": 0,
+      "low": 0,
+      "medium": 0,
+      "high": 0,
+      "pending": 0,
+      "not_evaluable": 3,
+      "not_evaluable_by_condition": {
+        "condition 1": 2,
+        "condition 3": 3
+      },
+      "alerting_days": []
+    }
+  }
+}
