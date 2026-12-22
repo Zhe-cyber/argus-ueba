@@ -1,5 +1,12 @@
+from datetime import datetime, timezone
 import pytest
 from scripts import provision_cloudflare_machine as lab
+
+
+@pytest.fixture(autouse=True)
+def pilot_open(monkeypatch):
+    # The pilot's real end date has passed; pin the expiry inside the future so these tests are date-independent.
+    monkeypatch.setattr(lab.setup, 'EXPIRY', datetime(2099, 1, 1, tzinfo=timezone.utc))
 
 
 class API:
@@ -36,3 +43,10 @@ def test_wrong_policy_leaves_route_disabled_and_retains_claim(tmp_path):
     with pytest.raises(ValueError):lab.provision(api,scope,token,tmp_path,True)
     assert not any(body=={'enabled':True,'previews_enabled':False} for _,_,body in api.calls)
     assert (tmp_path/'provisioning.json').exists()
+
+
+def test_expired_pilot_is_refused(tmp_path, monkeypatch):
+    monkeypatch.setattr(lab.setup, 'EXPIRY', datetime(2000, 1, 1, tzinfo=timezone.utc))
+    api=API();scope,token=args()
+    with pytest.raises(ValueError, match='Pilot expired'):lab.provision(api,scope,token,tmp_path)
+    assert not api.calls

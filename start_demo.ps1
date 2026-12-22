@@ -17,6 +17,9 @@ function Listening($port) { [bool](Get-NetTCPConnection -LocalPort $port -State 
 function Start-Site($root, $apiPort, $uiPort) {
     $env:DATABASE_URL = 'sqlite-local'
     $env:ARGUS_LIVE_AE_BUNDLE = $bundle
+    $env:ARGUS_AI_SUGGEST = '1'   # laptop demo only: the AI suggestion button is off by default on any other host
+    # keys come from the repo-root .env (three levels above python.exe; ai_assist copies only the provider key lines); no .env = AI stays off
+    if (-not $env:ARGUS_LLM_ENV) { $envFile = Join-Path (Split-Path (Split-Path (Split-Path $py))) '.env'; if (Test-Path $envFile) { $env:ARGUS_LLM_ENV = $envFile } }
     if (-not (Listening $apiPort)) {
         $env:ARGUS_WORKSPACE_COPY_DB = "$root\preview.db"
         $env:ARGUS_WORKSPACE_UI_ORIGIN = "http://127.0.0.1:$uiPort"

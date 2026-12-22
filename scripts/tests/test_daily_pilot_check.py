@@ -110,7 +110,8 @@ def test_observed_sources_scoped_readonly_and_zero_is_not_failure(tmp_path):
     assert 'private' not in json.dumps(result)
 
 
-def test_run_failure_preserves_good_report(tmp_path):
+def test_run_failure_preserves_good_report(tmp_path, monkeypatch):
+    monkeypatch.setattr(daily, 'END', datetime(2099, 1, 1, tzinfo=timezone.utc))  # real end date has passed
     config = tmp_path / 'config.json'
     output = tmp_path / 'reports'
     output.mkdir()
@@ -152,3 +153,16 @@ def test_report_run_and_expiry_without_provider_calls(tmp_path, monkeypatch):
     monkeypatch.setattr(daily, 'END', NOW)
     assert daily.run(config)['status'] == 'check_period_expired'
     assert (tmp_path / 'latest.json').read_bytes() == before
+
+
+def test_run_after_expiry_reports_expired(tmp_path, monkeypatch):
+    monkeypatch.setattr(daily, 'END', datetime(2000, 1, 1, tzinfo=timezone.utc))
+    assert daily.run(_cfg(tmp_path)) == {'status': 'check_period_expired'}
+
+
+def _cfg(tmp_path):
+    out = tmp_path / 'reports'
+    out.mkdir()
+    cfg = tmp_path / 'config.json'
+    cfg.write_text(json.dumps({'output_dir': str(out)}))
+    return cfg

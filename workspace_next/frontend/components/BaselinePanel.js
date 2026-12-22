@@ -59,10 +59,12 @@ export function ScoreBreakdown({ signals, score }) {
 
 // On-demand AI suggestion (Gemini / DeepSeek / Groq). Advisory: never changes the score, tier or status.
 export function AiSuggestion({ findingId }) {
-  const [state, setState] = useState({})
+  const [state, setState] = useState({}), [on, setOn] = useState(false)
   useEffect(() => setState({}), [findingId])
+  useEffect(() => { request('/workspace/status').then(v => setOn(v.ai_suggest === true)).catch(() => {}) }, [])  // off unless the server opts in
   const ask = () => { setState({ loading: true }); request(`/workspace/findings/${findingId}/ai-suggestion`, {}).then(r => setState({ r })).catch(e => setState({ error: e.message })) }
   const bold = line => line.split(/\*\*(.+?)\*\*/).map((t, i) => i % 2 ? <strong key={i}>{t}</strong> : t)
+  if (!on) return null
   return <section className="border rounded-lg p-4 space-y-2" aria-label="AI suggestion" data-testid="ai-suggestion">
     <div className="flex items-center justify-between gap-2"><p className="text-xs text-slate-500">AI suggestion · advisory only<Info label="About the AI suggestion">Sends only this finding's score, breakdown and facts (account ids, IPs and e-mails masked) to a language model, which suggests what to check. It never changes the score, tier or status; you decide.</Info></p>
       {!state.r && <button type="button" onClick={ask} disabled={state.loading} className="rounded border px-3 py-1 text-sm hover:bg-slate-50 disabled:opacity-60">{state.loading ? 'Thinking…' : 'Suggest next steps'}</button>}</div>

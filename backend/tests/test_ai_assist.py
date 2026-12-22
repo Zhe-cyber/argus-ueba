@@ -39,3 +39,13 @@ def test_load_keys_reads_only_provider_keys(tmp_path, monkeypatch):
     ai_assist.load_keys(env)
     import os
     assert os.environ['GEMINI_API_KEY'] == 'k1' and os.environ['DATABASE_URL'] == 'sqlite-local' and 'OTHER' not in os.environ
+
+
+def test_endpoint_disabled_by_default_and_enabled_by_flag(monkeypatch):
+    # E1: the server must not talk to an LLM unless ARGUS_AI_SUGGEST=1.
+    monkeypatch.delenv('ARGUS_AI_SUGGEST', raising=False)
+    assert ai_assist.enabled() is False
+    monkeypatch.setenv('ARGUS_AI_SUGGEST', 'true')
+    assert ai_assist.enabled() is False  # only the exact value 1 counts
+    monkeypatch.setenv('ARGUS_AI_SUGGEST', '1')
+    assert ai_assist.enabled() is True

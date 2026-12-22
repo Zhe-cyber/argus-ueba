@@ -19,6 +19,11 @@ PROVIDERS = {'aws_cloudtrail': 'AWS CloudTrail', 'cloudflare_access': 'Cloudflar
 _cache = {}  # ponytail: in-process cache, lost on restart; fine for on-demand demo use
 
 
+def enabled():
+    """Off unless the operator sets ARGUS_AI_SUGGEST=1 (read per call). The server never sends data to an LLM by default."""
+    return os.environ.get('ARGUS_AI_SUGGEST') == '1'
+
+
 def load_keys(path):
     """Copy only the provider key lines from an env file (never DATABASE_URL or anything else)."""
     if not path or not Path(path).is_file():
