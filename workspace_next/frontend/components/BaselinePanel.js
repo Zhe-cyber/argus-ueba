@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { display, ErrorNotice, Info, request } from '@/components/WorkspaceUI'
 import { scoreParts, shortFact } from '@/lib/factFormat.mjs'
+import { mlLevel, verdict } from '@/lib/verdict.mjs'
 
 export const TIER_STYLE = { High: 'bg-rose-600 text-white', Medium: 'bg-amber-400 text-slate-900', Low: 'bg-emerald-500 text-white', Learning: 'bg-slate-300 text-slate-700' }
 const TIER_TEXT = { High: 'text-rose-700', Medium: 'text-amber-700', Low: 'text-emerald-700', Learning: 'text-slate-500' }
@@ -17,8 +18,10 @@ export function ScoreChip({ baseline, days }) {
   return <span className={'inline-block rounded px-2 py-0.5 text-xs font-medium ' + (TIER_STYLE[tier] || TIER_STYLE.Learning)}>{tier === 'Learning' ? (Number.isInteger(days) ? `Learning · ${Math.min(days, 5)} of 5 days` : 'Learning') : `${baseline?.score ?? '–'} · ${tier}`}</span>
 }
 
-// L10 comparator: the live autoencoder v2 score for one persona account-day. Display only; it never raises alerts.
-export function MlScoreRow({ account, day }) {
+const VERDICT_STYLE = { 'Flagged by both': 'bg-rose-600 text-white', 'Rule finding': 'bg-amber-400 text-slate-900', 'ML watch list': 'bg-indigo-100 text-indigo-900', Normal: 'bg-emerald-100 text-emerald-900', 'Still learning': 'bg-slate-200 text-slate-700' }
+
+// Two detectors, one verdict for an account-day. Display only: the ML result never raises alerts or changes the score.
+export function Verdict({ account, day, tier, ruleAlert }) {
   const [m, setM] = useState(null)
   useEffect(() => {
     let active = true; setM(null)
@@ -26,11 +29,11 @@ export function MlScoreRow({ account, day }) {
     return () => { active = false }
   }, [account, day])
   if (!m) return null
-  return <div className="border-t pt-2 text-sm" data-testid="ml-score-row" aria-label="ML anomaly score">
-    <p className="text-xs text-slate-500">Second opinion (autoencoder){m.status === 'scored' && <> · <span className="font-semibold text-slate-900">{m.score.toFixed(2)}</span> · <span className={m.flagged ? 'text-rose-700' : 'text-emerald-700'}>{m.flagged ? 'above normal' : 'within normal'}</span></>}<Info label="About the ML anomaly score">Unsupervised model for the lab persona accounts (AWS roles and Cloudflare service tokens), trained on their normal days up to 12 Nov; compares each day with that account’s own history; shown for comparison; does not raise alerts.</Info></p>
-    {m.status === 'scored' ? <details className="text-xs text-slate-500"><summary className="cursor-pointer">Why</summary>{m.top_features.length > 0 && <p>driven by {m.top_features.map(f => `${f.label} ${Math.round(f.share * 100)}%`).join(', ')}</p>}
-      {m.flagged_secondary != null && <p data-testid="ml-score-secondary">above the model’s normal range at the 5% setting: {m.flagged_secondary ? 'yes' : 'no'}</p>}</details>
-      : <p className="text-xs text-slate-500">{m.status === 'unavailable' ? 'ML score unavailable.' : m.status === 'not_applicable' ? 'Not applicable: ' + m.reason : 'Not scored: ' + m.reason}</p>}
+  const level = mlLevel(m), v = verdict(tier, level, ruleAlert)
+  return <div className="rounded-lg bg-slate-50 p-3 text-sm space-y-2" data-testid="verdict" aria-label="Verdict">
+    <p><span className={'rounded px-2 py-0.5 text-xs font-medium ' + VERDICT_STYLE[v.label]}>{v.label}</span> <span className="text-slate-700">{v.text}</span></p>
+    <p className="text-xs text-slate-600">Risk score (rules): <b>{tier}</b> · ML anomaly detection: <b>{level || (m.status === 'unavailable' ? 'unavailable' : m.status === 'not_applicable' ? 'not covered' : 'not scored')}</b><Info label="About ML anomaly detection">An unsupervised model (autoencoder) trained on past activity of the lab accounts, without attack labels. It compares each day with the account’s own history. It is experimental, covers only the lab AWS roles and Cloudflare tokens, and never raises an alert.</Info></p>
+    {m.status === 'scored' && level !== 'Normal' && m.top_features.length > 0 && <p className="text-xs text-slate-600">What stood out to the ML model: {m.top_features.map(f => `${f.label} ${Math.round(f.share * 100)}%`).join(', ')}</p>}
   </div>
 }
 
@@ -75,7 +78,7 @@ export function AiSuggestion({ findingId }) {
 }
 
 // `day` (YYYY-MM-DD, MYT) shows that account-day instead of the newest one; `compact` hides the 14-day bars.
-export default function BaselinePanel({ account, day = '', compact = false }) {
+export default function BaselinePanel({ account, day = '', compact = false, ruleAlert = false }) {
   const [days, setDays] = useState(null), [error, setError] = useState(null), [drift, setDrift] = useState(null)
   useEffect(() => {
     let active = true; setDays(null); setError(null); setDrift(null)
@@ -89,9 +92,9 @@ export default function BaselinePanel({ account, day = '', compact = false }) {
     <ErrorNotice error={error} />
     {!days ? !error && <p className="text-sm">Loading risk score…</p> : !today ? <p className="text-sm">{day ? `No scored activity for this account on ${day}.` : 'No activity recorded for this account.'}</p> : <>
       <div className="flex items-baseline gap-3"><span className={'text-5xl font-semibold ' + TIER_TEXT[today.tier]}>{today.score ?? '–'}</span><span className={'rounded px-2 py-0.5 text-sm ' + TIER_STYLE[today.tier]}>{today.tier}</span><span className="text-xs text-slate-500">{today.day}{today.partial ? ' (day in progress)' : ''} · {today.events_today} events · {today.history_days} prior active days</span></div>
+      <Verdict account={account} day={today.day} tier={today.tier} ruleAlert={ruleAlert} />
       <ScoreBreakdown signals={today.signals} score={today.score} />
       {today.facts.length ? <div className="text-sm space-y-2">{[['new', 'New in the last 28 days'], ['pattern', "Today's pattern"], ['rest', null]].map(([g, title]) => { const items = today.facts.map(f => shortFact(f)).filter(x => g === 'rest' ? x.group !== 'new' && x.group !== 'pattern' : x.group === g); return items.length > 0 && <div key={g}>{title && <p className="text-xs font-medium text-slate-500">{title}</p>}<ul className="list-disc pl-5 space-y-1">{items.map((x, i) => <li key={i}>{display(x.text)}</li>)}</ul></div> })}</div> : <ul className="text-sm list-disc pl-5 space-y-1"><li>Nothing unusual against this account's own history.</li></ul>}
-      <MlScoreRow account={account} day={today.day} />
       <details className="text-sm"><summary className="cursor-pointer text-xs text-slate-600">More: drift and last 14 days</summary>
       {drift && <div className="text-xs text-slate-600 border-t pt-2" aria-label="Behaviour drift"><p className="font-medium">Behaviour drift · observation, not a risk score ({drift.day}){drift.monitoring_infrastructure ? ' · monitoring infrastructure' : ''}</p><ul className="list-disc pl-5">{drift.facts.map((f, i) => <li key={i}>{display(f)}</li>)}</ul></div>}
       {!compact && <div className="mt-2"><p className="text-xs text-slate-500 mb-1">Last 14 days (newest on the right)</p><div className="flex items-end gap-1 h-12">{slots(days).map(([day, d]) => d ? <div key={day} title={`${day}: ${d.score ?? 'Learning'} (${d.tier})`} className={'w-4 rounded-sm ' + TIER_STYLE[d.tier]} style={{ height: Math.max(6, d.score ?? 8) + '%' }} /> : <div key={day} title={day + ': no activity'} className="w-4 rounded-sm bg-slate-100" style={{ height: '6%' }} />)}</div></div>}

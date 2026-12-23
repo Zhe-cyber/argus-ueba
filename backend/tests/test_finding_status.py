@@ -41,7 +41,10 @@ def test_status_change_filters_and_audits_for_both_kinds(env):
         # the session names the analyst for rule AND backend baseline findings; the body's 'me' is ignored
         assert {r[0] for r in con.execute('SELECT analyst FROM workspace_finding_audit')} == {'fixture-analyst'}
         assert con.execute('SELECT resolved_at IS NOT NULL FROM alerts WHERE id=?', (rule,)).fetchone()[0] == 1
+    assert c.get(f'/findings/{base}').json()['status_history'][0]['reason'] == 'checked'
     assert post(c, rule, status='Open').status_code == 200
+    history = c.get(f'/findings/{rule}').json()['status_history']  # newest first, this finding only
+    assert [h['new_status'] for h in history] == ['Open', 'False Positive'] and history[0]['analyst'] == 'fixture-analyst'
     with sqlite3.connect(events.DB_PATH) as con:
         assert con.execute('SELECT resolved_at FROM alerts WHERE id=?', (rule,)).fetchone()[0] is None
 

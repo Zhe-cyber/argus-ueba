@@ -129,6 +129,10 @@ def create_app():
     def ml_score(account: str, day: str = Query(..., pattern=r'^\d{4}-\d{2}-\d{2}$')):
         return baseline_score.ml_view(path, account, day)
 
+    @app.get('/workspace/ml-watch')
+    def ml_watch():
+        return baseline_score.ml_watch(path)
+
     @app.get('/workspace/method')
     def method():
         from backend import baseline_scorer as scorer

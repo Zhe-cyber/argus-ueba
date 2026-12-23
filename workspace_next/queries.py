@@ -129,6 +129,8 @@ def finding(finding_id):
         row=cur.fetchone()
         if row is None: raise cases.CaseNotFound('Finding not found')
         row=dict(row); row['details']=_json(row['details'])
+        cur.execute(f'SELECT new_status,analyst,reason,at_utc FROM workspace_finding_audit WHERE finding_id={store._PH} ORDER BY id DESC LIMIT 20',(finding_id,))
+        row['status_history']=[dict(r) for r in cur.fetchall()]  # newest first
         row['origin']=ORIGINS.get(row['alert_type'],'unverified')
         row['trigger_evidence']='baseline_account_day' if row['origin']=='baseline' else 'not_bound_legacy_signal'
         directory = store.account_directory()
