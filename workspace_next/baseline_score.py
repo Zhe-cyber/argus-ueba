@@ -128,6 +128,29 @@ def ml_view(db, account, day):
     return {'status': 'not_scored', 'reason': 'No model score stored for this account-day.', 'alerting': False}
 
 
+def ml_watch(db, days=14):
+    """Account-days the ML detector flagged while the risk score stayed Low, newest first, within `days` calendar
+    days of the latest scored day. A watch list for people: it raises no alert and creates no finding."""
+    from backend import live_ae
+    latest, out = latest_day(db), {'days': days, 'latest_day': None, 'scored': 0, 'items': []}
+    con = _ro(db)
+    try:
+        con.row_factory = sqlite3.Row
+        if not latest or not con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='ml_scores'").fetchone():
+            return out
+        rows = con.execute("SELECT m.*, b.score AS risk_score, b.tier FROM ml_scores m JOIN baseline_scores b "
+                           "USING (account_key, day) WHERE m.score IS NOT NULL AND m.day >= ? ORDER BY m.day DESC, m.score DESC",
+                           ((latest - timedelta(days=days - 1)).isoformat(),)).fetchall()
+    finally:
+        con.close()
+    rows = [r for r in rows if 'model_version' in r.keys() and r['model_version'] == live_ae.MODEL_VERSION]
+    ident = _identities(db)
+    return {**out, 'latest_day': latest.isoformat(), 'scored': len(rows), 'items': [
+        {'account_key': r['account_key'], 'account_label': ident.get(r['account_key'], (None,))[0], 'day': r['day'],
+         'risk_score': r['risk_score'], 'tier': r['tier'], 'ml': live_ae.describe(r)}
+        for r in rows if r['flagged'] and r['tier'] == 'Low']}
+
+
 def summary(db, day=None):
     day = datetime.strptime(day, '%Y-%m-%d').date() if day else latest_day(db)
     rows, declared, ident = [], system_accounts.declared(db), _identities(db)

@@ -5,11 +5,15 @@ import DiagnosticPanel, { activityDay } from '@/components/DiagnosticPanel'
 import BaselinePanel, { AiSuggestion, ScoreChip } from '@/components/BaselinePanel'
 import { attackTags } from '@/lib/factFormat.mjs'
 import { groupFindings, ORIGIN } from '@/lib/findingGroups.mjs'
+import { mlLevel } from '@/lib/verdict.mjs'
 import { display, Frame, Drawer, Facts, ErrorNotice, FieldError, Info, request, useCommand, useSession, canChange, field, button, secondary, when } from '@/components/WorkspaceUI'
 const TRIAGE = { review_first: 'Review first', automation_context: 'Automation account', office_hours_context: 'Office hours', infrastructure_context: 'Monitoring infrastructure' }
 // The date filters are typed in Malaysia time (MYT, UTC+8) and sent to the API as UTC.
 const mytToUtc = value => { const t = Date.parse((value.length === 16 ? value + ':00' : value) + '+08:00'); return Number.isFinite(t) ? new Date(t).toISOString() : '' }
 const ACTIONS = [['Acknowledged', 'Acknowledge'], ['Resolved', 'Resolve'], ['False Positive', 'False positive'], ['Open', 'Reopen']]
+
+// Who changed the status, when and why (newest first).
+const StatusHistory = ({ rows = [] }) => rows.length > 0 && <ul className="text-xs text-slate-600 space-y-1" aria-label="Status history">{rows.map(r => <li key={r.at_utc} className="break-words"><b>{r.new_status}</b> by {display(r.analyst)}, {when(r.at_utc)}: {display(r.reason)}</li>)}</ul>
 
 function StatusActions({ id, finding, onDone }) {
   const [reason, setReason] = useState(''), [busy, setBusy] = useState(false), session = useSession()
@@ -21,8 +25,8 @@ function StatusActions({ id, finding, onDone }) {
     const why = label ? `${label}: ${reason.trim() || 'real activity, expected'}` : reason.trim()
     try { await request(`/findings/${id}/status`, { status, reason: why }); setTried(false); setReason(''); await onDone() } catch (e) { setError(e.message) } finally { setBusy(false) }
   }
-  if (!canChange(session)) return <section className="border-t pt-3" aria-label="Finding status"><h3 className="text-sm font-semibold">Status: {finding.status}</h3></section>
-  return <section className="border-t pt-3 space-y-2" aria-label="Finding status"><h3 className="text-sm font-semibold">Status: {finding.status}</h3><ErrorNotice error={error} />
+  if (!canChange(session)) return <section className="border-t pt-3" aria-label="Finding status"><h3 className="text-sm font-semibold">Status: {finding.status}</h3><StatusHistory rows={finding.status_history} /></section>
+  return <section className="border-t pt-3 space-y-2" aria-label="Finding status"><h3 className="text-sm font-semibold">Status: {finding.status}</h3><StatusHistory rows={finding.status_history} /><ErrorNotice error={error} />
     <label className="block text-sm">Reason<input maxLength={2000} className={field} value={reason} onChange={e => setReason(e.target.value)} /><FieldError show={tried && !reason.trim()}>Reason is required.</FieldError></label>
     <div className="flex flex-wrap gap-2">{ACTIONS.map(([status, label]) => <button key={status} className={secondary} disabled={busy || finding.status === status} onClick={() => change(status)}>{label}</button>)}
       <button className={secondary} disabled={busy || finding.status === 'Resolved'} onClick={() => change('Resolved', 'Benign positive')}>Benign positive</button>
@@ -74,7 +78,7 @@ function FindingDrawer({ id, close, changed }) {
     <h3 className="font-semibold text-slate-900">{display(finding.display_title || finding.title)}</h3>
     {attackTags(finding).length > 0 && <p className="flex flex-wrap items-center gap-1.5 text-xs" aria-label="Suggested MITRE ATT&CK techniques">{attackTags(finding).map(t => <span key={t.id} className="rounded bg-slate-800 text-white px-2 py-0.5">ATT&amp;CK {t.id} · {t.name}</span>)}<span className="text-slate-500">suggested</span><Info label="About ATT&CK tags">MITRE ATT&CK is the industry catalogue of attacker techniques. These tags are suggested from this finding's facts to help triage; they are display only and do not affect the score.</Info></p>}<p className="text-xs text-slate-500">{finding.severity} · {ORIGIN[finding.origin] || finding.origin} · {finding.status} · {when(finding.created_at)}</p>
     <StatusActions id={id} finding={finding} onDone={async () => { await reload(); changed() }} />
-    {day && <BaselinePanel key={'b' + id} account={finding.user_id} day={day} compact />}
+    {day && <BaselinePanel key={'b' + id} account={finding.user_id} day={day} compact ruleAlert={finding.origin === 'rule'} />}
     {day && finding.origin === 'baseline' && <AiSuggestion findingId={id} />}
     <Facts value={{ account: finding.account_label, triage: TRIAGE[finding.triage], event_time_malaysia: finding.event_time_myt ? when(finding.event_time_myt) + (finding.in_myt_office_hours ? ' (inside office hours, Mon–Fri 08:00–18:00)' : ' (outside office hours, Mon–Fri 08:00–18:00)') : null, rule_window: finding.rule_window, event_time_utc: finding.rule_event_time_utc, ...finding.details }} />
     <p className="text-xs text-slate-500">{finding.entity_context === 'service_or_workload' ? 'Service/workload account. ' : ''}{finding.history_context === 'limited_observed_history' ? 'Limited observed history. ' : ''}{finding.origin === 'baseline' ? 'Compared with this account’s own history.' : 'Rule-based finding.'}<Info label="About this finding">{finding.history_context === 'limited_observed_history' ? 'Limited observed history; novelty alone does not establish misuse. ' : ''}{finding.origin === 'baseline' ? 'A risk score finding describes this account-day compared with the account’s own history. ' : 'Exact triggering events are not bound to this legacy signal. '}Account activity added to a case is related context. Triage is display context only; recorded severity and detection are unchanged.</Info></p>
@@ -85,6 +89,17 @@ function FindingDrawer({ id, close, changed }) {
       <label className="block text-sm">Reason<textarea maxLength={2000} className={field} value={reason} onChange={e => setReason(e.target.value)} /><FieldError show={tried && !reason.trim()}>Reason is required.</FieldError></label>
       <div className="flex gap-2"><button disabled={command.busy} className={button}>{command.busy ? 'Saving…' : mode === 'new' ? 'Create case with finding' : 'Link finding'}</button><button type="button" disabled={command.busy} className={secondary} onClick={() => { setMode(null); setTried(false) }}>Back</button></div>
     </form>}</>}</Drawer>
+}
+
+// Low risk score but unusual to the ML model: shown for a person to look at, never an alert or a finding.
+function WatchList() {
+  const [w, setW] = useState(null)
+  useEffect(() => { let active = true; request('/workspace/ml-watch').then(v => { if (active) setW(v) }).catch(() => {}); return () => { active = false } }, [])
+  if (!w?.latest_day) return null
+  return <details className="bg-white rounded-xl border p-4 text-sm" data-testid="ml-watch-list"><summary className="cursor-pointer font-semibold">ML watch list ({w.items.length}) <span className="font-normal text-xs text-slate-500">does not raise alerts · {w.items.length} of {w.scored} ML-scored account-days in the last {w.days} days</span></summary>
+    <p className="text-xs text-slate-500 mt-2">Days the ML model found unusual while the risk score stayed Low. Experimental: many may be harmless.</p>
+    <ul className="divide-y mt-2">{w.items.map(i => <li key={i.account_key + i.day} className="py-2"><Link className="text-indigo-700 break-all" href={{ pathname: '/entities', query: { entity: i.account_key } }}>{display(i.account_label || i.account_key)}</Link> <span className="text-xs text-slate-500">{i.day} · risk score {i.risk_score} · ML: {mlLevel(i.ml)}</span><p className="text-xs text-slate-600">What stood out: {i.ml.top_features.map(f => f.label).join(', ')}</p></li>)}</ul>
+    {!w.items.length && <p className="text-xs mt-2">Nothing on the watch list.</p>}</details>
 }
 
 function Title({ row }) {
@@ -128,5 +143,5 @@ export default function WorkQueue() {
     <table className="w-full text-sm text-left"><thead className="bg-slate-50"><tr>{['Finding', 'Account', 'Risk score', 'Created', 'Cases', ''].map(label => <th className="p-3" key={label}>{label}</th>)}</tr></thead><tbody>{grouped ? groups.map(group => group.list.length === 1 ? plain(group.top, false) : folded(group)) : rows.map(row => plain(row, false))}</tbody></table>
     {!rows.length && (learningView === 'exclude' && !tier && !router.query.triage && !router.query.account && !router.query.entity_context && !router.query.provider && !router.query.start && !router.query.end ? <p className="p-5">Nothing needs review. <button className="text-indigo-700 underline" onClick={() => filter('learning', 'only')}>{data.learning_count} findings from the learning period</button> · <button className="text-indigo-700 underline" onClick={() => filter('triage', 'infrastructure_context')}>{data.triage_counts?.infrastructure_context || 0} on monitoring infrastructure</button></p> : <p className="p-5">No findings match these filters.</p>)}
     <div className="p-4 flex gap-2">{router.query.before_id && <button className={secondary} onClick={() => filter('category', category)}>Newest</button>}{data.next_cursor && <button className={secondary} onClick={() => router.push({ pathname: '/workspace', query: { ...router.query, before_time: data.next_cursor[0], before_id: data.next_cursor[1] } })}>Older findings</button>}</div>
-  </section>}{router.query.finding && <FindingDrawer key={router.query.finding} id={router.query.finding} close={close} changed={() => setReloads(n => n + 1)} />}</Frame>
+  </section>}<WatchList />{router.query.finding && <FindingDrawer key={router.query.finding} id={router.query.finding} close={close} changed={() => setReloads(n => n + 1)} />}</Frame>
 }

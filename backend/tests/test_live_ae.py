@@ -241,6 +241,17 @@ def test_backfill_store_ingest_hook_and_workspace_view(trained, tmp_path):
     assert view['status'] == 'scored' and view['model_version'] == 'v2' and view['alerting'] is False
     assert len(view['top_features']) == 3 and all(f['label'] for f in view['top_features'])
     assert baseline_score.ml_view(db, BOT, '2026-11-11')['status'] == 'not_applicable'
+    with sqlite3.connect(db) as con:  # watch list: ML-flagged AND Low, inside the window; nothing else
+        con.execute('DELETE FROM baseline_scores')
+        con.execute('UPDATE ml_scores SET flagged = 0')
+        cases = con.execute('SELECT account_key, day FROM ml_scores WHERE score IS NOT NULL ORDER BY day DESC LIMIT 4').fetchall()
+        for (k, d), tier, flagged in zip(cases, ('Low', 'Medium', 'Low', 'Learning'), (1, 1, 0, 1)):
+            con.execute('UPDATE ml_scores SET flagged = ? WHERE account_key = ? AND day = ?', (flagged, k, d))
+            con.execute('INSERT INTO baseline_scores (account_key,day,score,tier,signals_json,facts_json,history_days,events_today,'
+                        "scored_mode,method_sha256,computed_at) VALUES (?,?,5,?,'{}','[]',9,1,'t','x','t')", (k, d, tier))
+    watch = baseline_score.ml_watch(db)
+    assert [(i['account_key'], i['day']) for i in watch['items']] == [cases[0]] and watch['scored'] == 4
+    assert watch['items'][0]['ml']['alerting'] is False
     with pytest.raises(live_ae.Refusal, match='marked'):
         live_ae.backfill_copy(out, out / 'manifest.json', allow_synthetic=True)
 
