@@ -1,14 +1,15 @@
 """Live evaluation scenarios S1-S4 (specs/L7-live-evaluation-rules.md section 2) on the AWS and Cloudflare lab.
 OWNER-RUN ONLY.
 
-    python scripts/demo_scenario_live.py --scenario S1|S2|S3|S4            # dry run (default): zero network calls
+    python scripts/demo_scenario_live.py --scenario S1|S2|S3|S4|F1         # dry run (default): zero network calls
     python scripts/demo_scenario_live.py --scenario S2 --live --confirm persona-05
 
 Live needs --live, --confirm <the scenario's persona>, a local time at or after 2026-11-14T00:00:00+08:00 and the
 scenario's MYT window for the whole run (S1/S2 21:00-22:00, S3/S4 10:00-17:00). At most one run record per persona
 per Malaysian day: a second run for the same persona that day is refused (two personas on one day are allowed). Uses only the persona's existing read-only role (S1 also its existing Cloudflare service
 token; Cloudflare is S1 only); ListObjectsV2 in S1 is expected to be denied. Hard caps per scenario (S3 calls:
-S1 40, S2 5, S3 1, S4 30; STS 2; Cloudflare 8 for S1). Writes a secret-free ledger to
+S1 40, S2 5, S3 1, S4 30; STS 2; Cloudflare 8 for S1). F1 (specs/W39-follow-up-stolen-key.md) is S1's AWS
+part, once, from 7 to 9 January 2027. Writes a secret-free ledger to
 data/live/demo-scenario/run-<scenario>-<utc>.json. A demonstration on lab workloads; see docs/DEMO_SCENARIO.md.
 """
 import argparse
@@ -49,6 +50,13 @@ SCENARIOS = {
     'S4': {'persona': 'persona-06', 'steps': [(1, 'GetObject', 'p06', 30)], 'window': OFFICE,
            'pause': AWS_PAUSE, 'max_s3': 30, 'cloudflare': False, 'expected': 'Low or Medium'},
 }
+L7_END = datetime(2026, 11, 23, tzinfo=MYT)  # S1-S4 are closed; F1 is the W39 follow-up and is not an L7 attempt
+FOLLOW_UPS = {
+    'F1': {'persona': 'persona-02', 'steps': AWS_STEPS, 'window': EVENING, 'pause': AWS_PAUSE, 'cloudflare': False,
+           'expected': 'High', 'attempts': 3, 'not_before': datetime(2027, 1, 7, tzinfo=MYT),
+           'not_after': datetime(2027, 1, 10, tzinfo=MYT)},
+}
+PLANS = {**SCENARIOS, **FOLLOW_UPS}
 
 
 def calls(plan):
@@ -71,7 +79,7 @@ def in_window(plan, cloudflare, now):
 
 
 def print_plan(cloudflare, scenario='S1'):
-    plan = SCENARIOS[scenario]
+    plan = PLANS[scenario]
     persona = plan['persona']
     lo, hi = (f'{m // 60:02d}:{m % 60:02d}' for m in plan['window'])
     print('DRY RUN: no network calls are made.')
@@ -86,7 +94,7 @@ def print_plan(cloudflare, scenario='S1'):
         print('Cloudflare: not used in this scenario')
     print(f'Approx. duration {duration_s(plan, cloudflare and plan["cloudflare"]) / 60:.1f} min; the whole run must fit in '
           f'{lo}-{hi} MYT. Expected tier (stated in advance): {plan["expected"]}.')
-    print(f'Live needs --live --confirm {persona} and local time >= {NOT_BEFORE.isoformat()}.')
+    print(f'Live needs --live --confirm {persona} and local time >= {plan.get("not_before", NOT_BEFORE).isoformat()}.')
 
 
 def _default_session(profile):
@@ -94,9 +102,9 @@ def _default_session(profile):
     return boto3.Session(profile_name=profile, region_name=lab.REGION)
 
 
-def _client(session, service, **kw):
+def _client(session, service, attempts=1, **kw):
     from botocore.config import Config
-    return session.client(service, config=Config(retries={'total_max_attempts': 1, 'mode': 'standard'}, connect_timeout=5,
+    return session.client(service, config=Config(retries={'total_max_attempts': attempts, 'mode': 'standard'}, connect_timeout=5,
                                                   read_timeout=30, s3={'addressing_style': 'virtual'}), **kw)
 
 
@@ -124,7 +132,8 @@ def run_aws(session, ledger, sleep, clock, plan=SCENARIOS['S1']):
     """Returns True when finished, False when aborted on an unexpected error."""
     from botocore.exceptions import ClientError
     sts_calls = s3_calls = 0
-    sts = _client(session, 'sts')
+    attempts = plan.get('attempts', 1)
+    sts = _client(session, 'sts', attempts)
     sts_calls += 1
     identity = sts.get_caller_identity()
     if not identity['Arn'].endswith(RUNNER_SUFFIX):
@@ -136,7 +145,7 @@ def run_aws(session, ledger, sleep, clock, plan=SCENARIOS['S1']):
     assumed = sts.assume_role(RoleArn=lab.role_arn(account, STACK, persona), RoleSessionName=f'argus-demo-{persona}',
                               DurationSeconds=900)
     cred = assumed['Credentials']
-    s3 = _client(session, 's3', aws_access_key_id=cred['AccessKeyId'], aws_secret_access_key=cred['SecretAccessKey'],
+    s3 = _client(session, 's3', attempts, aws_access_key_id=cred['AccessKeyId'], aws_secret_access_key=cred['SecretAccessKey'],
                  aws_session_token=cred['SessionToken'])
     names = dict(zip([f'p{i:02d}' for i in range(1, 7)] + ['confidential'], lab.buckets(account, STACK)))
     assert sts_calls <= MAX_STS
@@ -214,6 +223,8 @@ def ran_today(folder, persona, now):
             started = datetime.fromisoformat(record['started_utc'])
         except (OSError, ValueError, KeyError, TypeError):
             continue
+        if not record.get('calls') and record.get('scenario') in FOLLOW_UPS:
+            continue  # W39 section 3: a start that sent no S3 call is not a run
         if record.get('persona') == persona and started.astimezone(MYT).date() == day:
             return True
     return False
@@ -222,14 +233,14 @@ def ran_today(folder, persona, now):
 def main(argv=None, clock=lambda: datetime.now(timezone.utc), sleep=time.sleep, session_factory=_default_session,
          cf_loader=_default_cf_loader, http=_default_http, out_dir=None):
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--scenario', choices=sorted(SCENARIOS), default='S1')
+    ap.add_argument('--scenario', choices=sorted(PLANS), default='S1')
     ap.add_argument('--live', action='store_true')
     ap.add_argument('--confirm')
     ap.add_argument('--cloudflare', action='store_true')
     ap.add_argument('--profile', default='argus-simulator')
     ap.add_argument('--cf-state', help='folder holding pilot-config.json and persona-02.dpapi (default: cloudflare_lab_setup.STATE)')
     args = ap.parse_args(argv)
-    plan = SCENARIOS[args.scenario]
+    plan = PLANS[args.scenario]
     if args.cloudflare and not plan['cloudflare']:
         print(f'Refusing: Cloudflare is used by S1 only, not {args.scenario}.', file=sys.stderr)
         return 2
@@ -239,9 +250,13 @@ def main(argv=None, clock=lambda: datetime.now(timezone.utc), sleep=time.sleep, 
     if args.confirm != plan['persona']:
         print(f'Refusing: live mode needs --confirm {plan["persona"]}.', file=sys.stderr)
         return 2
-    if clock() < NOT_BEFORE:
-        print(f'Refusing: too early; live scenarios are allowed from {NOT_BEFORE.isoformat()}. No call was made.',
+    not_before = plan.get('not_before', NOT_BEFORE)
+    if clock() < not_before:
+        print(f'Refusing: too early; live scenarios are allowed from {not_before.isoformat()}. No call was made.',
               file=sys.stderr)
+        return 2
+    if clock() >= plan.get('not_after', L7_END):
+        print(f'Refusing: the period for {args.scenario} is over. No call was made.', file=sys.stderr)
         return 2
     if not in_window(plan, args.cloudflare, clock()):
         lo, hi = (f'{m // 60:02d}:{m % 60:02d}' for m in plan['window'])
@@ -249,6 +264,10 @@ def main(argv=None, clock=lambda: datetime.now(timezone.utc), sleep=time.sleep, 
               f'{duration_s(plan, args.cloudflare) / 60:.0f} min). No call was made.', file=sys.stderr)
         return 2
     folder = Path(out_dir) if out_dir else ROOT / 'data/live/demo-scenario'
+    if args.scenario in FOLLOW_UPS and any(json.loads(p.read_text(encoding='utf-8'))['calls']
+                                           for p in folder.glob(f'run-{args.scenario}-*.json')):
+        print(f'Refusing: {args.scenario} already ran; W39 allows one run. No call was made.', file=sys.stderr)
+        return 2
     if ran_today(folder, plan['persona'], clock()):
         print(f'Refusing: a scenario run for {plan["persona"]} already exists for this Malaysian day '
               '(one scenario per account-day). No call was made.', file=sys.stderr)
