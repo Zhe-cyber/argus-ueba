@@ -25,7 +25,7 @@ class FakeSession:
     """Real botocore clients wrapped in Stubbers; the test queues what each one should receive."""
     def __init__(self, identity_arn=RUNNER_ARN, s3_errors=None, scenario='S1'):
         self.stubs, self.s3_errors, self.identity_arn = {}, s3_errors or {}, identity_arn
-        self.plan = live.SCENARIOS[scenario]
+        self.plan = live.PLANS[scenario]
 
     def client(self, service, config=None, **kw):
         c = boto3.session.Session(aws_access_key_id='x', aws_secret_access_key='y', region_name='us-east-1').client(
@@ -65,7 +65,7 @@ def run(tmp_path, argv=ARGS, session=None, clock_now=AFTER, **kw):
     rc = live.main(argv, clock=lambda: clock_now, sleep=sleeps.append, session_factory=lambda profile: session,
                    out_dir=tmp_path, **kw)
     ledgers = sorted(tmp_path.glob('run-*.json'))
-    assert all(p.name.startswith('run-S') for p in ledgers)
+    assert all(p.name.startswith(('run-S', 'run-F')) for p in ledgers)
     return rc, sleeps, (json.loads(ledgers[0].read_text()) if ledgers else None), session
 
 
@@ -242,6 +242,44 @@ def test_s4_cap_enforced(tmp_path, monkeypatch):
     rc, _, ledger, _ = run(tmp_path, argv=['--scenario', 'S4', '--live', '--confirm', 'persona-06'],
                            session=FakeSession(scenario='S4'), clock_now=datetime(2026, 11, 18, 11, tzinfo=MYT))
     assert rc == 1 and len(ledger['calls']) == 3 and ledger['aborted'] == 'S3 call cap reached'
+
+
+# ---- W39: follow-up F1 ------------------------------------------------------------------------------
+
+F1 = ['--scenario', 'F1', '--live', '--confirm', 'persona-02']
+F1_TIME = datetime(2027, 1, 7, 21, 5, tzinfo=MYT)
+
+
+def test_f1_is_s1_aws_part_and_separate_from_l7():
+    assert live.calls(live.PLANS['F1']) == live.calls(live.SCENARIOS['S1']) and 'F1' not in live.SCENARIOS
+
+
+@pytest.mark.parametrize('argv,when,text', [
+    (F1, datetime(2027, 1, 6, 21, 5, tzinfo=MYT), 'too early'),
+    (F1, datetime(2027, 1, 10, 21, 5, tzinfo=MYT), 'is over'),
+    (ARGS, F1_TIME, 'is over'),
+])
+def test_f1_dates_and_closed_l7_scenarios(argv, when, text, tmp_path, capsys):
+    assert live.main(argv, clock=lambda: when, session_factory=no_session, out_dir=tmp_path) == 2
+    assert text in capsys.readouterr().err
+
+
+def test_f1_retries_and_runs_only_once(tmp_path, monkeypatch, capsys):
+    seen, original = [], FakeSession.client
+    monkeypatch.setattr(FakeSession, 'client', lambda self, service, config=None, **kw:
+                        seen.append(config.retries['total_max_attempts']) or original(self, service, config, **kw))
+    rc, _, ledger, _ = run(tmp_path, argv=F1, session=FakeSession(scenario='F1'), clock_now=F1_TIME)
+    assert rc == 0 and len(ledger['calls']) == 35 and ledger['scenario'] == 'F1' and seen == [3, 3]
+    assert live.main(F1, clock=lambda: F1_TIME + timedelta(days=1), session_factory=no_session, out_dir=tmp_path) == 2
+    assert 'already ran' in capsys.readouterr().err
+
+
+def test_f1_start_without_a_call_may_be_started_again(tmp_path):
+    def offline(profile):
+        raise ConnectionError
+    assert live.main(F1, clock=lambda: F1_TIME, session_factory=offline, out_dir=tmp_path) == 1
+    assert live.main(F1, clock=lambda: F1_TIME + timedelta(minutes=5), sleep=lambda s: None,
+                     session_factory=lambda p: FakeSession(scenario='F1'), out_dir=tmp_path) == 0
 
 
 # ---- simulated rehearsal ---------------------------------------------------------------------------
